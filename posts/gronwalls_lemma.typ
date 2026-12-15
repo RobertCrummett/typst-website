@@ -1,5 +1,5 @@
 #let meta = (
-  title: "Gronwall's Lemma",
+  title: "Grönwall's Lemma",
   date: "11-17-26",
   summary: "Two proofs of this differential inequality.",
 )
@@ -13,9 +13,9 @@ assignments.
 Instead of doing the assignment, I am writing this post about my homework
 assigment.
 
-= Gronwall's Lemma
+= Grönwall's Lemma
 
-Also known as Gronwall's inqeuality. Suppose that there is a function $g(t)$ such that
+Also known as Grönwall's inqeuality. Suppose that there is a function $g(t)$ such that
 
 $ g(t) <= C + K integral_0^t g(s) dif s, $
 
@@ -24,7 +24,7 @@ inequality is true:
 
 $ g(t) <= C e^(K t). $
 
-= Proof ($1 slash 2$)
+= Proof ($1 slash 3$)
 
 This proof will leverage recursion and interchange of variables of integration. I think
 this proof is very clear, although maybe not as clean as the next proof.
@@ -55,7 +55,7 @@ The interchange of the $s$ and $u$ integrals turns a double integral into a
 convolution between $g$ and the identity function $f(x) = x$. This behavior
 of repeated integration may deserve its own post in the future.
 
-= Proof ($2 slash 2$)
+= Proof ($2 slash 3$)
 
 This proof will leverage the logarithmic derivative. In my opiniion, this proof
 is not as intuitive as the former, although it is just as clear, if not more
@@ -72,3 +72,9 @@ But notice the first ratio is the logarithmic derivative, so it follows that
 $ dif / (dif t) log(G(t)) <= K. $
 
 Integrating both sides and identifying $G(0) = C$ yields the result. $quad qed$
+
+= Proof ($3 slash 3$)
+
+This proof will use the product derivative.
+
+TBW
