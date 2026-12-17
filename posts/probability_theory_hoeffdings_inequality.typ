@@ -16,7 +16,7 @@ random variables, $a_i <= X_i <= b_i$.
 
 = The Inequality
 
-$ M_(X)(s) <= e^((s^2 (b - a)^2) / 8) $
+$ M_(X)(s) <= e^((s^2 (b - a)^2) slash 8) $
 
 $M_(X)(s) = bb(E)[e^(s X)]$ is the moment generating function of $X$. Since we
 assume $X$ is bounded, and because it is on a measure space of total measure
@@ -54,7 +54,7 @@ $ psi_(X)(s) = s^2 / 2 psi''_(X)(c) <= s^2 / 2 (b-a)^2 / 4, $
 which holds for any choice of $c$. Finally exponentiating both sides, we
 achieve an upper bound on the moment generating function of $X$,
 
-$ M_(X)(s) <= e^((s^2 (b - a)^2) / 8) $
+$ M_(X)(s) <= e^((s^2 (b - a)^2) slash 8) $
 
 also known as Hoeffding's inequality. $quad qed$
 
