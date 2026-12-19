@@ -48,6 +48,15 @@ so generated HTML is never committed. Locally (typst >= 0.15):
     ./build.sh watch           rebuild ./_site/ on every save
     ./build.sh pdf FILE.typ    live PDF preview of a post or draft
 
+Errors come out one per line as file:line:col: error: message, so
+an editor can jump to them. In nvim on Windows, whose shell is
+cmd.exe and has no sh, start Git's sh by its full path:
+
+    :lua vim.o.makeprg = [["C:\Program Files\Git\bin\sh.exe" build.sh]]
+
+(where sh is on the PATH, :set makeprg=sh\ build.sh), then :make
+and :copen, from this folder.
+
 
                          The License
 ============================================================

@@ -45,7 +45,33 @@ mkdir -p "$out"
 rm -f "$out"/*.html   # so deleted posts disappear
 cp -r icons fonts favicon.ico site.webmanifest "$out"/ || exit 1
 
+# The build time, zero-padded UTC, for pages to show as sys.inputs.built
+# (Typst itself can read the date but not the time).
+built=$(date -u '+%Y-%m-%d %H:%M')
+
+# Typst reports each problem on one line, path:line:col: error: message, with
+# the path relative to this folder, so an editor can jump to it (in nvim:
+# :set makeprg=sh\ build.sh, then :make and :copen). Its standing warning
+# that bundle export is experimental is left out. The exit status is
+# Typst's.
+typst_site() {
+    status=$(mktemp)
+    { typst "$1" --diagnostic-format short --features html,bundle -f bundle \
+        --input posts="$posts" --input nofix="$NOFIX" --input built="$built" site.typ "$out" 2>&1
+      echo $? > "$status"; } |
+    ROOT=$(pwd)/ WINROOT=$(printf '\\\\?\\%s\\' "$(pwd -W 2>/dev/null | tr / '\\')") awk '
+        $0 == "warning: bundle export is experimental" { next }
+        {
+            if (index($0, ENVIRON["WINROOT"]) == 1) $0 = substr($0, length(ENVIRON["WINROOT"]) + 1)
+            else if (index($0, ENVIRON["ROOT"]) == 1) $0 = substr($0, length(ENVIRON["ROOT"]) + 1)
+            print; fflush()
+        }'
+    code=$(cat "$status"); rm -f "$status"
+    return "$code"
+}
+
 if [ "$1" = watch ]; then
-    exec typst watch --features html,bundle -f bundle --input posts="$posts" --input nofix="$NOFIX" site.typ "$out"
+    typst_site watch
+else
+    typst_site compile
 fi
-exec typst compile --features html,bundle -f bundle --input posts="$posts" --input nofix="$NOFIX" site.typ "$out"
