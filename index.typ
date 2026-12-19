@@ -1,3 +1,5 @@
+#import "theme.typ": hr
+
 = Bio
 
 My name is [Robert] Nate Crummett.
@@ -8,14 +10,20 @@ physics, and mineral exploration. My goal is to produce simple, effective
 solutions to complicated engineering problems in the mineral exploration
 landscape.
 
-Got a tricky job? Shoot me an email, and we can talk on the line if you are
-serious. #underline[Most inversions are not considered tricky]. Throw up the
-bat signal when you need a better tide correction or something.
+#hr
 
 = Links
 
 Email#sym.space.en#link("mailto:robertcrummett@robertcrummett.com")
 
+/*
+Got a tricky job? Shoot me an email, and we can talk on the line if you are
+serious. I do not consider most inversions terribly tricky... Throw up the
+bat signal when you need a better tide correction or something.
+*/
+
 Social#sym.space.en#link("https://www.linkedin.com/in/robert-crummett")
 
 CGEM#sym.space.en#link("https://cgem.mines.edu/")
+
+#hr

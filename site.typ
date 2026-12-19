@@ -34,6 +34,8 @@
       #p.summary
     ]
   }
+
+  #include "footer.typ"
 ]
 
 // One page per post, next to the index: posts/convex_functions.typ becomes
