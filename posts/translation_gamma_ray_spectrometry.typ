@@ -1,23 +1,88 @@
 #let meta = (
-  title: "Translating a Soviet Gamma-Ray Spectrometry Monograph",
+  title: "Translation — Fundamentals of Gamma-Ray Spectrometry of Natural Media",
   date: "11-15-26",
-  summary: "An English translation of Kogan, Nazarov and Fridman (1991), what the work taught me, and the authors' preface.",
+  summary: "An English translation of Kogan, Nazarov and Fridman (1991).",
 )
 
 #import "../theme.typ": hr
 
 In 1991 R. M. Kogan, I. M. Nazarov and Sh. D. Fridman published the third
-edition of _Основы гамма-спектрометрии природных сред_ (_Fundamentals of
-Gamma-Ray Spectrometry of Natural Media_). Energoatomizdat printed 800 copies.
+edition of _Основы гамма-спектрометрии природных сред_, aka _Fundamentals of
+Gamma-Ray Spectrometry of Natural Media_. Energoatomizdat printed 800 copies.
 The first edition (1969) was translated into English in 1971 by the Israel
 Program for Scientific Translations; the third edition, rewritten around
 airborne surveys, the gamma field of the surface atmosphere and the Chernobyl
-contamination, was not, as far as I can find. I have now completed an English
+contamination, was not translated, as far as I can find. I have now completed an English
 translation of the third edition.
 
 The translation is not published. The rights to the original could not be
-traced, so it circulates privately, for study.
+traced, so it circulates privately, for study. If you need a copy,
+#link("mailto:robertcrummett@robertcrummett.com")[email me]
+and we can chat. The translated preface material is copied below:
 
+#let Cs-137 = [#super[137]Cs]
+
+= Preface
+
+In the time that has passed since the second edition of the book _Fundamentals
+of Gamma-Ray Spectrometry of Natural Media_ (1976), this method of studying the
+artificial and natural radioactivity of the environment has continued to
+develop intensively. The search for mineral deposits --- in geology; the
+identification of territories subjected to contamination from experimental
+nuclear explosions and as a result of the activity of enterprises --- in
+radioecology and environmental protection; the study of the radioactivity of
+the planets of the Solar System --- in cosmonautics; the study of water
+resources over large territories --- in hydrology --- this is an incomplete
+list of the applications, developed in the USSR, of field methods of gamma-ray
+spectrometry of natural media.
+
+Whereas from the end of the 1950s to the beginning of the 1970s the development
+of the theoretical foundations and practical applications was the result mainly
+of the work of Soviet scientists, in subsequent years gamma-ray spectrometry of
+natural media found wide application in other countries as well (the USA,
+Canada, Japan). This was facilitated in part by the publication abroad, in
+English, in 1971, of the first edition of the present monograph. For their
+pioneering achievements in creating the gamma-ray spectrometry of natural media
+and its wide use in the national economy, a group of scientists, including the
+authors of this book, was awarded the USSR State Prize in 1979.
+
+The present, 3rd edition has been fundamentally revised to take into account
+the latest achievements in the field of gamma-ray spectrometry of natural media
+and publications on this subject in the scientific literature.
+
+In the third edition, chapters have been omitted on radionuclides and their
+$gamma$-radiation, the interaction of $gamma$-radiation with matter, the search
+for mineral deposits, the determination of the moisture reserve in snow
+cover, soil moisture, and the measurement of the radionuclide composition of
+planets, since specialized monographs, reference literature, and the like are
+now available on all of these topics. The derivations of most formulas have
+also been omitted, since the reader can find them in the earlier editions of
+the book or in the original papers. Usually only the initial premises and the
+final expressions are given. At the same time, the book has been substantially
+supplemented with original material. It presents the results of calculations of
+the gamma field in a homogeneous medium, an approximate analytical method for
+calculating the $gamma$-radiation spectrum in natural media, as well as new
+experimental and computational data on the structure and variations of the
+gamma field in the surface atmosphere. For the first time, a detailed
+characterization is given of external exposure over virtually the entire
+territory of the USSR resulting from global fallout of #Cs-137 and from
+natural radioactivity, as well as from cosmic radiation. Maps of the spatial
+distribution of #Cs-137 contamination density, of U, Th, and K content in
+rocks, and of Rn in air, as well as of the $gamma$-radiation dose rate due to
+these radionuclides, were obtained as a result of airborne and ground
+gamma-spectral surveys carried out over the country's territory.
+
+Special attention is given to questions of monitoring, by gamma-spectrometric
+methods, radioactive contamination from nuclear power plants and enterprises of
+the nuclear industry, and to studies related to identifying contamination
+resulting from the accident at the Chernobyl Nuclear Power Plant.
+
+The authors thank S.~D.~Abramovskaya and L.~A.~Prokhorova for their help in
+preparing the manuscript for publication.
+
+_The Authors._
+
+/*
 = Translation Lessons
 
 The original source file is a bitonal DjVu file that renders at 300 DPI. Because
@@ -94,65 +159,4 @@ critical.
 
 The resulting translation is beautiful, informative, and faithful to the original.
 I learned a lot by doing it, and am happy where it currently is.
-
-#hr
-
-= Preface
-
-In the time that has passed since the second edition of the book _Fundamentals
-of Gamma-Ray Spectrometry of Natural Media_ (1976), this method of studying the
-artificial and natural radioactivity of the environment has continued to
-develop intensively. The search for mineral deposits --- in geology; the
-identification of territories subjected to contamination from experimental
-nuclear explosions and as a result of the activity of enterprises --- in
-radioecology and environmental protection; the study of the radioactivity of
-the planets of the Solar System --- in cosmonautics; the study of water
-resources over large territories --- in hydrology --- this is an incomplete
-list of the applications, developed in the USSR, of field methods of gamma-ray
-spectrometry of natural media.
-
-Whereas from the end of the 1950s to the beginning of the 1970s the development
-of the theoretical foundations and practical applications was the result mainly
-of the work of Soviet scientists, in subsequent years gamma-ray spectrometry of
-natural media found wide application in other countries as well (the USA,
-Canada, Japan). This was facilitated in part by the publication abroad, in
-English, in 1971, of the first edition of the present monograph. For their
-pioneering achievements in creating the gamma-ray spectrometry of natural media
-and its wide use in the national economy, a group of scientists, including the
-authors of this book, was awarded the USSR State Prize in 1979.
-
-The present, 3rd edition has been fundamentally revised to take into account
-the latest achievements in the field of gamma-ray spectrometry of natural media
-and publications on this subject in the scientific literature.
-
-In the third edition, chapters have been omitted on radionuclides and their
-$gamma$-radiation, the interaction of $gamma$-radiation with matter, the search
-for mineral deposits, the determination of the moisture reserve in snow
-cover, soil moisture, and the measurement of the radionuclide composition of
-planets, since specialized monographs, reference literature, and the like are
-now available on all of these topics. The derivations of most formulas have
-also been omitted, since the reader can find them in the earlier editions of
-the book or in the original papers. Usually only the initial premises and the
-final expressions are given. At the same time, the book has been substantially
-supplemented with original material. It presents the results of calculations of
-the gamma field in a homogeneous medium, an approximate analytical method for
-calculating the $gamma$-radiation spectrum in natural media, as well as new
-experimental and computational data on the structure and variations of the
-gamma field in the surface atmosphere. For the first time, a detailed
-characterization is given of external exposure over virtually the entire
-territory of the USSR resulting from global fallout of #super[137]Cs and from
-natural radioactivity, as well as from cosmic radiation. Maps of the spatial
-distribution of #super[137]Cs contamination density, of U, Th, and K content in
-rocks, and of Rn in air, as well as of the $gamma$-radiation dose rate due to
-these radionuclides, were obtained as a result of airborne and ground
-gamma-spectral surveys carried out over the country's territory.
-
-Special attention is given to questions of monitoring, by gamma-spectrometric
-methods, radioactive contamination from nuclear power plants and enterprises of
-the nuclear industry, and to studies related to identifying contamination
-resulting from the accident at the Chernobyl Nuclear Power Plant.
-
-The authors thank S.~D. Abramovskaya and L.~A. Prokhorova for their help in
-preparing the manuscript for publication.
-
-_The Authors._
+*/
