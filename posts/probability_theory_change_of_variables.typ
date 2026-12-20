@@ -13,7 +13,7 @@ of random vectors as well as distributions of random variables --- the rules do
 not change majorly.
 
 Using change of variables in the real world is usually tedious, so it gets
-a bad reputation as a result. It is almost never elegant. The deteminant of the inverse
+a bad reputation as a result. It is almost never elegant. The determinant of the inverse
 Jacobian has an interesting geometrical interpretation, but to be frank, the interesting
 quality wears thin quickly. Thus my thoughts of this technique for manipulating
 probability density functions were not so very high in the past.
@@ -31,7 +31,7 @@ pseudo-random number generator, an engineer can create any distribution they nee
 that _any_ distribution can be constructed by transforming uniform distributions,
 but I have not seen the proof yet.
 
-The change of variables formula allow the average engineer to remove dependencies in
+The change of variables formulas allow the average engineer to remove dependencies in
 their projects. This eliminates surface area for bugs to creep in.
 For this reason, I am beginning to appreciate the change of variables formulas more.
 
@@ -55,7 +55,7 @@ Example of the Box-Muller transform:
 #define A 0xB5026F5AA96619E9
 #define U 29ULL
 #define D 0x5555555555555555
-#define S 29ULL
+#define S 17ULL
 #define B 0x71D67FFFEDA60000
 #define T 37ULL
 #define C 0xFFF7EEE000000000
@@ -65,7 +65,7 @@ Example of the Box-Muller transform:
 #define LMASK (0xFFFFFFFFFFFFFFFF >> ((W)-(R)))
 
 static uint64_t state[N] = {0};
-static int index = 0;
+static int state_index = 0;
 
 void seed_mt64_rand(uint64_t seed) {
     // Set the seed of the random number generator.
@@ -74,13 +74,13 @@ void seed_mt64_rand(uint64_t seed) {
         seed = F * (seed ^ (seed >> (W - 2))) + i;
         state[i] = seed;
     }
-    index = 0;
+    state_index = 0;
 }
 
 uint64_t mt64_rand(void) {
     // Generate a random 64-bit unsigned integer.
     // The seed of the random number generator must be set before calling.
-    int k = index;
+    int k = state_index;
 
     int j = k - (N - 1);
     if (j < 0) j += N;
@@ -96,10 +96,10 @@ uint64_t mt64_rand(void) {
     state[k++] = x;
 
     if (k >= N) k = 0;
-    index = k;
+    state_index = k;
 
     // Tempering
-    x ^= (x >> U);
+    x ^= (x >> U) & D;
     x ^= (x << S) & B;
     x ^= (x << T) & C;
     x ^= (x >> L);
@@ -141,7 +141,7 @@ double uniform(void) {
 /* Exponential distribution parameterized by lambda */
 double exponential(double lambda) {
     // We use log(1.0 - uniform()) instead of log(uniform()) because the
-    // outputrange of uniform() is [0.0, 1.0), and we do not want
+    // output range of uniform() is [0.0, 1.0), and we do not want
     // log(0.0) to be evaluated --- this reversal could be interpreted
     // as dismissal of the set {0}, which has measure zero.
     return -1.0 / lambda * log(1.0 - uniform());
@@ -156,7 +156,7 @@ double normal(void) {
     if (box_muller_transform_needs_to_be_computed) {
         box_muller_transform_needs_to_be_computed = 0;
 
-        double r = exponential(0.5);              /* Distribution of radius */
+        double r = exponential(0.5);              /* Distribution of squared radius */
         double t = uniform() * 6.283185307179586; /* Distribution of angles */
 
         double s = sqrt(r);
