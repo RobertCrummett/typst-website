@@ -174,7 +174,7 @@ int main(void) {
     const uint64_t seed = 12345;
     seed_mt64_rand(seed);
 
-    for (int i = 0; i < samples; i++) {
+    for (int i = 0; i < SAMPLES; i++) {
         printf("%lf\n", normal());
     }
 
