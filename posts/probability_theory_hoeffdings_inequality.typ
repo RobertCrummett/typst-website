@@ -16,25 +16,24 @@ random variables, $a_i <= X_i <= b_i$.
 
 = The Inequality
 
-$ M_(X)(s) <= e^((s^2 (b - a)^2) slash 8) $
+$ M_(X)(s) <= e^(s^2 (b - a)^2 slash 8) $
 
-$M_(X)(s) = bb(E)[e^(s X)]$ is the moment generating function of $X$. Since we
+$M_(X)(s) = EE[e^(s X)]$ is the moment generating function of $X$. Since we
 assume $X$ is bounded, and because it is on a measure space of total measure
 one, all moments (and therefore moment generating functions) are guaranteed to
 exist.
 
 This proof leverages logarithm moment generating functions
 
-$ psi_(X - bb(E) X)(s) = log bb(E)[ e^(s (X - bb(E) X)) ]. $
+$ psi_(X - EE X)(s) = log EE[ e^(s (X - EE X)) ]. $
 
 These functions are also known as cumulant generating functions. We can allow
-$bb(E) X = 0$ without loss of generality below. Taking a Taylor expansion
-around $s = 0$
+$EE X = 0$ without loss of generality. Taking a Taylor expansion around $s = 0$,
 
 $ psi_(X)(s) = psi_(X)(0) + s psi'_(X)(0) + s^2 / 2 psi''_(X)(c), $
 
 where $c$ is some point in between $0$ and $s$. The last term on the right hand
-side is called the remainder term of the Taylor expansion. Notice that
+side is the remainder term of the Taylor expansion. Notice
 
 $ psi_(X)(0) = log 1 = 0 quad "and" quad psi'_(X)(0) = 0 $
 
@@ -54,7 +53,7 @@ $ psi_(X)(s) = s^2 / 2 psi''_(X)(c) <= s^2 / 2 (b-a)^2 / 4, $
 which holds for any choice of $c$. Finally exponentiating both sides, we
 achieve an upper bound on the moment generating function of $X$,
 
-$ M_(X)(s) <= e^((s^2 (b - a)^2) slash 8) $
+$ M_(X)(s) <= e^(s^2 (b - a)^2 slash 8) $
 
 also known as Hoeffding's inequality. $quad qed$
 
@@ -63,15 +62,15 @@ also known as Hoeffding's inequality. $quad qed$
 #let Var = math.op("Var") /* variance operator */
 
 Here is a proof that a random variable $X$, which is bounded (i.e.,
-$a <= X <= b$ almost surely), has a variance bounded by $(b - a)^2 slash 4$.
-I will leverage the airthmetic-geometric mean inequality, and a nice
-algebraic relationship. The relationship is kind of adhoc looking, but
+$a <= X <= b$ almost surely), has a variance no greater than $(b - a)^2 slash 4$.
+I will leverage the arithmetic-geometric mean inequality, and a nice
+algebraic relationship. The relationship is ad-hoc in appearance, but
 it is kind of nice in my opinion.
 
 Here is the relationship: notice that $(b - X)(X - a) >= 0$ for all $X$,
 since it is bounded. Expectations preserve inequalities, so
-$bb(E)[(b - X)(X - a)] >= 0$. Expanding the LHS and completing the square
-yields $(b - mu)(mu - a) >= Var(X)$, where $mu = bb(E)[X]$.
+$EE[(b - X)(X - a)] >= 0$. Expanding the LHS and completing the square
+yields $(b - mu)(mu - a) >= Var(X)$, where $mu = EE[X]$.
 
 Application of the arithmetic-geometric mean inequality yields the desired
 upper bound: $(b-a)^2 slash 4 >= (b - mu)(mu - a) >= Var(X)$ almost surely.
