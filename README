@@ -69,5 +69,11 @@ and :copen, from this folder.
 
                          The License
 ============================================================
-                  
-                      Ha! There is none
+
+Everything here that I wrote, the posts and the code that
+builds the site, is dedicated to the public domain under CC0
+1.0, in ./LICENSE: use it, copy it, change it, sell it, without
+asking or giving credit. Two things here are not mine to give
+away: the math font in ./fonts/ (GUST Font License), and the
+preface in posts/translation_gamma_ray_spectrometry.typ, a
+translation of Kogan, Nazarov and Fridman's own text.
