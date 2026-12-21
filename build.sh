@@ -43,7 +43,7 @@ out="_site"
 [ "$1" = watch ] || out="${1:-_site}"
 mkdir -p "$out"
 rm -f "$out"/*.html   # so deleted posts disappear
-cp -r icons fonts favicon.ico site.webmanifest "$out"/ || exit 1
+cp -r icons fonts favicon.ico site.webmanifest indexnow.txt "$out"/ || exit 1
 
 # The build time, zero-padded UTC, for pages to show as sys.inputs.built
 # (Typst itself can read the date but not the time).

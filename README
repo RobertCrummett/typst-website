@@ -30,6 +30,15 @@ and the error is printed with its file and line. Running
 ./build.sh once switches this on in each clone; skip it once
 with `git push --no-verify`.
 
+A push that removes or renames a post (or moves it to drafts/)
+leaves its old address in search results until the engines look
+again. So the hook also starts ./indexnow.sh in the background:
+once Netlify has published the push and the old address answers
+404, it tells Bing and the other IndexNow engines (not Google)
+that the address is gone (log in .git/indexnow.log). The key in
+./indexnow.txt, published with the site, shows the notice comes
+from this site. By hand: ./indexnow.sh /old_name.html /old_name
+
 ./index.typ    the home page bio and links
 ./theme.typ    page chrome and helpers (#hr) shared by posts
 ./fixes.typ    workarounds for how browsers draw Typst's math, kept

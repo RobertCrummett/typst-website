@@ -6,6 +6,9 @@
 # Skip it once with:  git push --no-verify
 cd "$(git rev-parse --show-toplevel)" || exit 1
 
+# What is being pushed, one "local-ref local-sha remote-ref remote-sha" a line.
+pushed=$(cat)
+
 # Leftover merge-conflict markers are not always Typst errors (a line of =
 # signs is a heading), so they could otherwise be published as text.
 if git grep -n -E '^(<<<<<<<|>>>>>>>)( |$)|^=======$' -- '*.typ' >&2; then
@@ -25,3 +28,19 @@ if ! ./build.sh "$out" >/dev/null 2>"$out.log"; then
     exit 1
 fi
 rm -rf "$out" "$out.log"
+
+# A post this push removes or renames (or moves to drafts/) stays in search
+# results under its old address until the engines happen to look again.
+# indexnow.sh tells them the address is gone, once Netlify has published the
+# push to main; it runs in the background so the push does not wait for it.
+gone=$(echo "$pushed" | while read -r lref lsha rref rsha; do
+    [ "$rref" = refs/heads/main ] || continue
+    case $lsha in *[!0]*) ;; *) continue ;; esac   # deleting the branch
+    case $rsha in *[!0]*) ;; *) continue ;; esac   # nothing published before
+    git diff --name-status --diff-filter=DR "$rsha" "$lsha" -- 'posts/*.typ' 2>/dev/null
+done | awk '{ id = $2; sub(/^posts\//, "", id); sub(/\.typ$/, "", id)
+              if (id !~ /\//) printf " /%s.html /%s", id, id }')
+if [ -n "$gone" ]; then
+    echo "pre-push: once Netlify has published this, indexnow.sh will tell search engines these addresses are gone:$gone" >&2
+    nohup sh ./indexnow.sh $gone >"$(git rev-parse --git-dir)/indexnow.log" 2>&1 </dev/null &
+fi
