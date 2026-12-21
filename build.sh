@@ -1,8 +1,8 @@
 #!/bin/sh
-# Build the whole site into _site/ (index.html, one page per post, and the
-# icons) from the Typst sources. Every posts/*.typ is a post and must begin
-# with a `#let meta = (...)` block; drafts/ is never built. Netlify runs this
-# on every push and publishes _site/.
+# Build the whole site into _site/ (index.html, one page per post, the math
+# font, and whatever is in static/) from the Typst sources. Every posts/*.typ
+# is a post and must begin with a `#let meta = (...)` block; drafts/ is never
+# built. Netlify runs this on every push and publishes _site/.
 # Usage: ./build.sh [output-dir]     (default: _site)
 #        NOFIX=name,... ./build.sh  build without those fixes from fixes.typ
 #                                    (NOFIX=all for none of them)
@@ -43,17 +43,18 @@ out="_site"
 [ "$1" = watch ] || out="${1:-_site}"
 mkdir -p "$out"
 rm -f "$out"/*.html   # so deleted posts disappear
-cp -r icons fonts favicon.ico site.webmanifest indexnow.txt "$out"/ || exit 1
+cp -r fonts "$out"/ || exit 1
+# static/ goes to the site root as it is: icons, the web app manifest, ...
+if [ -d static ]; then cp -r static/. "$out"/ || exit 1; fi
 
 # The build time, zero-padded UTC, for pages to show as sys.inputs.built
 # (Typst itself can read the date but not the time).
 built=$(date -u '+%Y-%m-%d %H:%M')
 
 # Typst reports each problem on one line, path:line:col: error: message, with
-# the path relative to this folder, so an editor can jump to it (in nvim:
-# :set makeprg=sh\ build.sh, then :make and :copen). Its standing warning
-# that bundle export is experimental is left out. The exit status is
-# Typst's.
+# the path relative to this folder, so an editor can jump to it (in nvim,
+# :make; see the README). Its standing warning that bundle export is
+# experimental is left out. The exit status is Typst's.
 typst_site() {
     status=$(mktemp)
     { typst "$1" --diagnostic-format short --features html,bundle -f bundle \

@@ -1,5 +1,6 @@
 // Whole-site entry point. Build with ./build.sh (see README).
-#import "theme.typ": page, posted, site-name
+#import "theme.typ": page, posted
+#import "config.typ": site-name, home-description, posts-heading
 
 // Posts, newest first. build.sh passes the id of every posts/*.typ, and each
 // of those begins with a `#let meta = (...)` block that we read here.
@@ -22,12 +23,12 @@
   .sorted(key: p => date-key(p.date))
   .rev())
 
-// Index: hand-written bio and links, then the generated list of thoughts.
-#page("index.html", site-name, heading: site-name,
-  description: "Robert Nate Crummett is a geophysics PhD candidate at the Colorado School of Mines. Notes on math, computing, and mineral exploration.")[
+// The home page: index.typ (bio and links, say), then the generated list of
+// posts, then footer.typ.
+#page("index.html", site-name, heading: site-name, description: home-description)[
   #include "index.typ"
 
-  = Thoughts
+  = #posts-heading
   #for p in posts.filter(p => p.at("listed", default: true)) {
     html.elem("p")[
       *#link(label(p.id))[#p.title]*#sym.space.quad #posted(p.date)#html.elem("br")

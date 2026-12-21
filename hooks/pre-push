@@ -16,7 +16,7 @@ if git grep -n -E '^(<<<<<<<|>>>>>>>)( |$)|^=======$' -- '*.typ' >&2; then
     exit 1
 fi
 
-if [ -n "$(git status --porcelain -- posts index.typ theme.typ site.typ)" ]; then
+if [ -n "$(git status --porcelain -- posts static config.typ index.typ footer.typ site.typ theme.typ fixes.typ fonts)" ]; then
     echo "pre-push: note: checking your working copy, which has uncommitted changes." >&2
 fi
 

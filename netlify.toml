@@ -11,6 +11,7 @@
   TYPST_VERSION = "0.15.1"   # keep in step with `typst --version` locally
 
 # Posts used to live under /thoughts/; keep old links and search results working.
+# (This site's own history; a new site started from this one can drop it.)
 [[redirects]]
   from = "/thoughts/*"
   to = "/:splat"
