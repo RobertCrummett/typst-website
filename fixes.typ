@@ -1,15 +1,25 @@
-// Workarounds for how browsers draw Typst's HTML math. Each one makes up for
-// a gap in Typst's HTML export, in a browser, or on a platform, and may stop
-// being needed when that is fixed upstream; theme.typ applies whichever are
-// listed in `fixes` at the bottom of this file.
+// Workarounds for how browsers draw Typst's HTML math. Typst's HTML export
+// writes math as MathML, which browsers draw less well than Typst draws its
+// PDFs. Each fix makes up for one gap, in Typst's HTML export, in a browser,
+// or on a platform, and may stop being needed when that is fixed upstream.
 //
 // A fix is one entry: a name, a note on what it is for and when it can go, a
 // show rule for the page body (`rule`), and/or CSS for the page's <style>
 // (`css`, given the relative path back to the site root). Deleting its entry
-// removes all of it.
+// removes all of it; `fixes` at the bottom of this file lists those in use.
 //
-// To see the site without some of them, name them in NOFIX:
+// They work on any Typst HTML page (this site applies them in theme.typ).
+// Copy this file and fonts/ (the math font, and numbers taken from it), then
+// in your page template:
+//   #import "fixes.typ"
+//   #html.elem("style", fixes.css(""))    in the <head> (or the <body>)
+//   #show: fixes.apply                    around the <body>'s content
+// and publish fonts/NewCMMath-Book.woff with your pages. fixes.css takes
+// the path from the page to the folder holding fonts/ ("" if they share one).
+//
+// To see pages without some of them, name them in the nofix input:
 //   NOFIX=inline-primes,accents ./build.sh      (NOFIX=all for none)
+//   typst compile --input nofix=accents ...     (elsewhere)
 //
 // Numbers taken from the math font (accent spots, script offsets) are in
 // fonts/math-font-data.typ, which fonts/math-font-data.py writes.

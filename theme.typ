@@ -3,8 +3,10 @@
 // HTML export), <hr> rules, and a few lines of CSS. Workarounds for how
 // browsers draw the math live apart, in fixes.typ.
 #import "fixes.typ"
-// This site's name, address and <head> links.
-#import "config.typ": site-name, site-url, head-links
+
+// Who and where the site is: used in page titles, bylines and canonical URLs.
+#let site-name = "Robert Nate Crummett"
+#let site-url = "https://robertcrummett.com/"
 
 // "Posted 10-2-26", with the date repeated in the yyyy-mm-dd form that search
 // engines and other programs read. Post dates are written m-d-yy.
@@ -31,7 +33,10 @@
       // Each page answers at several addresses (with or without www and
       // .html); this names the one search engines should index.
       #html.elem("link", attrs: (rel: "canonical", href: site-url + (if path == "index.html" { "" } else { path })))
-      #for attrs in head-links { html.elem("link", attrs: (..attrs, href: prefix + attrs.href)) }
+      #html.elem("link", attrs: (rel: "apple-touch-icon", sizes: "180x180", href: prefix + "icons/apple-touch-icon.png"))
+      #html.elem("link", attrs: (rel: "icon", type: "image/png", sizes: "32x32", href: prefix + "icons/favicon-32x32.png"))
+      #html.elem("link", attrs: (rel: "icon", type: "image/png", sizes: "16x16", href: prefix + "icons/favicon-16x16.png"))
+      #html.elem("link", attrs: (rel: "manifest", href: prefix + "site.webmanifest"))
       // Long code lines and wide display equations scroll inside their block
       // instead of widening the whole page on a phone. A scrolling box clips
       // whatever pokes out of it, and fractions and sums reach a few pixels

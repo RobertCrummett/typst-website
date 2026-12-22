@@ -7,6 +7,36 @@ Reader beware. Nate is a dumbass and occasionally makes some
 mistakes. Critically evaluate the information on this site.
 
 
+                Better Math On Your Own Site
+============================================================
+
+Typst's HTML export writes math as MathML, and browsers draw it
+less well than Typst draws its PDFs. ./fixes.typ patches what
+this site ran into, one entry per fix, each with a note on what
+it is for and when it can go:
+
+  math-font         brings Typst's own math font, New Computer
+                    Modern Math (Android has no math font)
+  math-size         sizes math to match the text around it
+  tight-delimiters  f(x), not f ( x ): brackets grow only
+                    around tall content
+  accents           accents over the letter where the PDF puts
+                    them, not off to the left (Chrome)
+  inline-primes     the prime of f' beside the f, not raised
+  scripts           sub- and superscripts placed as in the PDF
+  lone-bars         the bars of |x| no taller than x (Safari)
+
+They work on any Typst HTML page. Copy fixes.typ and ./fonts/,
+then in your page template:
+
+    #import "fixes.typ"
+    #html.elem("style", fixes.css(""))    in the <head>
+    #show: fixes.apply                    around the <body>
+
+and publish fonts/NewCMMath-Book.woff with your pages. The top
+of fixes.typ has the details; delete any entry you do not need.
+
+
                      The Organization
 ============================================================
 
@@ -39,31 +69,18 @@ that the address is gone (log in .git/indexnow.log). The key in
 ./static/indexnow.txt, published with the site, shows the notice
 comes from this site. By hand: ./indexnow.sh /old_name.html /old_name
 
-The files fall in two groups. The framework knows nothing about
-this particular site, so it can be copied to start another one:
-
-./build.sh     builds the site (below); Netlify runs it too
-./site.typ     finds the posts and builds every page
+./index.typ    the home page bio and links
+./footer.typ   the home page below the list of posts
 ./theme.typ    page chrome and helpers (#hr) shared by posts
+./site.typ     ties it together: finds the posts, builds every page
 ./fixes.typ    workarounds for how browsers draw Typst's math, kept
                apart so each can be pulled out once Typst or the
-               browsers catch up (NOFIX=name ./build.sh to try)
+               browsers catch up (NOFIX=name ./build.sh to try);
+               usable on any Typst site, see above
 ./fonts/       New Computer Modern Math (GUST Font License), the
                math font of Typst's PDFs, from typst-assets 0.15.1,
                and math-font-data.typ, the numbers fixes.typ takes
                from it (rewrite with fonts/math-font-data.py)
-./hooks/       the pre-push check
-./indexnow.sh  tells search engines about removed posts
-./netlify.toml how Netlify builds and publishes the site
-
-plus ./.gitignore and ./.gitattributes, which keep _site/ out of
-git and the scripts' line endings Unix-style, even on Windows.
-This site is the rest:
-
-./config.typ   its name, address, home page settings and icons
-./index.typ    the home page above the list of posts: bio, links
-./footer.typ   the home page below the list
-./posts/       the posts (and ./drafts/, the unfinished ones)
 ./static/      copied as is to the site root: icons, web app
                manifest, IndexNow key
 
@@ -82,28 +99,6 @@ cmd.exe and has no sh, start Git's sh by its full path:
 
 (where sh is on the PATH, :set makeprg=sh\ build.sh), then :make
 and :copen, from this folder.
-
-
-                Your Own Site From This One
-============================================================
-
-Copy the framework files above into a new folder, then add:
-
-  1. config.typ, starting from this one, with your own name,
-     address and home page settings (head-links = () if you
-     have no icons yet).
-  2. index.typ and footer.typ, the home page above and below
-     the list of posts. Either may be empty.
-  3. A first post in posts/, starting with its meta block.
-  4. static/, if you have files for the site root (icons, a
-     favicon.ico). For the search-engine notices, also a key of
-     your own: printf %s $(openssl rand -hex 16) > static/indexnow.txt
-  5. Drop the /thoughts/ redirect from netlify.toml; it is this
-     site's own history.
-
-Then ./build.sh, and open _site/index.html in a browser. To
-publish, put it on GitHub and point a Netlify site at the
-repository.
 
 
                          The License
