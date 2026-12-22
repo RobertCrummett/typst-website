@@ -4,7 +4,7 @@
   summary: "I always confuse these in my head. So time to write about them!",
 )
 
-#import "../theme.typ": hr
+#import "../layout/page.typ": hr
 
 Somehow or another I cannot manage to retain the
 properties of the limit superior in my head for

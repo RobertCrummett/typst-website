@@ -4,7 +4,7 @@
   summary: "Lessons I learned while reformatting a USB drive.",
 )
 
-#import "../theme.typ": hr
+#import "../layout/page.typ": hr
 
 In this post I will describe what I learned about USB drives while
 uploading a new version of the BIOS to my motherboard. This will mostly be

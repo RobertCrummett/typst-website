@@ -4,7 +4,7 @@
   summary: "The change of variables formulas as a tool to remove codebase complexity.",
 )
 
-#import "../theme.typ": hr
+#import "../layout/page.typ": hr
 
 The change of variables formulas enable one to derive the probability distribution
 of a random variable transformed by a continuous monotonic function. Or sections of

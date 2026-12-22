@@ -4,7 +4,7 @@
   summary: "A basic introduction to coupling, with an eye toward Markov processes and optimal transport.",
 )
 
-#import "../theme.typ": hr
+#import "../layout/page.typ": hr
 
 #let Bern = math.op("Bernoulli")
 

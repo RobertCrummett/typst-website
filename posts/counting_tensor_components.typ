@@ -4,7 +4,7 @@
   summary: "Using the Schur-Weyl decomposition to count tensor components.",
 )
 
-#import "../theme.typ": hr
+#import "../layout/page.typ": hr
 
 Counting the number of independent components in tensors with
 symmetry constrains is easy to conceptualize, but it took me days to

@@ -4,7 +4,7 @@
   summary: "Random variables can converge to each other in different ways.",
 )
 
-#import "../theme.typ": hr
+#import "../layout/page.typ": hr
 
 When we intend to say a sequence of random variables converges,
 it is important to specify in what manner they converge. Here I

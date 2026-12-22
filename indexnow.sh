@@ -16,10 +16,10 @@
 cd "$(dirname "$0")" || exit 1
 [ $# -gt 0 ] || { echo "usage: ./indexnow.sh /address ..." >&2; exit 1; }
 
-site=$(sed -n 's|^#let site-url = "\(https://[^/"]*\)/*".*|\1|p' theme.typ)
+site=$(sed -n 's|^#let site-url = "\(https://[^/"]*\)/*".*|\1|p' layout/page.typ)
 key=$(cat static/indexnow.txt 2>/dev/null | tr -d '\r\n')
 if [ -z "$site" ] || [ -z "$key" ]; then
-    echo "indexnow: found no site-url in theme.typ or no key in static/indexnow.txt" >&2
+    echo "indexnow: found no site-url in layout/page.typ or no key in static/indexnow.txt" >&2
     exit 1
 fi
 

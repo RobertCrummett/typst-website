@@ -11,9 +11,9 @@ mistakes. Critically evaluate the information on this site.
 ============================================================
 
 Typst's HTML export writes math as MathML, and browsers draw it
-less well than Typst draws its PDFs. ./fixes.typ patches what
-this site ran into, one entry per fix, each with a note on what
-it is for and when it can go:
+less well than Typst draws its PDFs. ./layout/fixes.typ patches
+what this site ran into, one entry per fix, each with a note on
+what it is for and when it can go:
 
   math-font         brings Typst's own math font, New Computer
                     Modern Math (Android has no math font)
@@ -26,8 +26,9 @@ it is for and when it can go:
   scripts           sub- and superscripts placed as in the PDF
   lone-bars         the bars of |x| no taller than x (Safari)
 
-They work on any Typst HTML page. Copy fixes.typ and ./fonts/,
-then in your page template:
+They work on any Typst HTML page. Copy layout/fixes.typ and
+layout/fonts/ (keeping them side by side), then in your page
+template:
 
     #import "fixes.typ"
     #html.elem("style", fixes.css(""))    in the <head>
@@ -69,18 +70,23 @@ that the address is gone (log in .git/indexnow.log). The key in
 ./static/indexnow.txt, published with the site, shows the notice
 comes from this site. By hand: ./indexnow.sh /old_name.html /old_name
 
-./index.typ    the home page bio and links
-./footer.typ   the home page below the list of posts
-./theme.typ    page chrome and helpers (#hr) shared by posts
-./site.typ     ties it together: finds the posts, builds every page
-./fixes.typ    workarounds for how browsers draw Typst's math, kept
-               apart so each can be pulled out once Typst or the
-               browsers catch up (NOFIX=name ./build.sh to try);
-               usable on any Typst site, see above
-./fonts/       New Computer Modern Math (GUST Font License), the
-               math font of Typst's PDFs, from typst-assets 0.15.1,
-               and math-font-data.typ, the numbers fixes.typ takes
-               from it (rewrite with fonts/math-font-data.py)
+./site.typ     the entry point, which build.sh compiles: finds
+               the posts and makes every page
+./home.typ     the home page, top to bottom: bio, links, the
+               list of posts, and when the site was built
+./posts/       one file per post
+./layout/      how every page looks:
+  page.typ     the HTML around each page (<head>, title,
+               closing line) and helpers posts use (#hr)
+  fixes.typ    workarounds for how browsers draw Typst's math,
+               kept apart so each can be pulled out once Typst
+               or the browsers catch up (NOFIX=name ./build.sh
+               to try); usable on any Typst site, see above
+  fonts/       New Computer Modern Math (GUST Font License), the
+               math font of Typst's PDFs, from typst-assets
+               0.15.1, and math-font-data.typ, the numbers
+               fixes.typ takes from it (rewrite with
+               fonts/math-font-data.py), published as /fonts/
 ./static/      copied as is to the site root: icons, web app
                manifest, IndexNow key
 
@@ -108,6 +114,6 @@ Everything here that I wrote, the posts and the code that
 builds the site, is dedicated to the public domain under CC0
 1.0, in ./LICENSE: use it, copy it, change it, sell it, without
 asking or giving credit. Two things here are not mine to give
-away: the math font in ./fonts/ (GUST Font License), and the
-preface in posts/translation_gamma_ray_spectrometry.typ, a
+away: the math font in ./layout/fonts/ (GUST Font License), and
+the preface in posts/translation_gamma_ray_spectrometry.typ, a
 translation of Kogan, Nazarov and Fridman's own text.

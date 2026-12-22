@@ -1,7 +1,7 @@
 // Page chrome and shared helpers. Plain HTML with browser-default styling:
 // an <h1> page title, <h2>/<h3> for = and == headings (Typst's default in
 // HTML export), <hr> rules, and a few lines of CSS. Workarounds for how
-// browsers draw the math live apart, in fixes.typ.
+// browsers draw the math live apart, in fixes.typ (next to this file).
 #import "fixes.typ"
 
 // Who and where the site is: used in page titles, bylines and canonical URLs.

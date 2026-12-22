@@ -1,5 +1,8 @@
-// Whole-site entry point. Build with ./build.sh (see README).
-#import "theme.typ": page, posted, site-name
+// The entry point: build.sh compiles this file, and it makes every page of
+// the site. What is on the home page is in home.typ; what every page looks
+// like (its <head>, title and closing line) is in layout/page.typ.
+#import "layout/page.typ": page, posted, site-name
+#import "home.typ": home
 
 // Posts, newest first. build.sh passes the id of every posts/*.typ, and each
 // of those begins with a `#let meta = (...)` block that we read here.
@@ -22,25 +25,14 @@
   .sorted(key: p => date-key(p.date))
   .rev())
 
-// Index: hand-written bio and links, then the generated list of thoughts.
+// The home page, index.html.
 #page("index.html", site-name, heading: site-name,
-  description: "Robert Nate Crummett is a geophysics PhD candidate at the Colorado School of Mines. Notes on math, computing, and mineral exploration.")[
-  #include "index.typ"
+  description: "Robert Nate Crummett is a geophysics PhD candidate at the Colorado School of Mines. Notes on math, computing, and mineral exploration.",
+  home(posts))
 
-  = Thoughts
-  #for p in posts.filter(p => p.at("listed", default: true)) {
-    html.elem("p")[
-      *#link(label(p.id))[#p.title]*#sym.space.quad #posted(p.date)#html.elem("br")
-      #p.summary
-    ]
-  }
-
-  #include "footer.typ"
-]
-
-// One page per post, next to the index: posts/convex_functions.typ becomes
+// One page per post, next to the home page: posts/convex_functions.typ becomes
 // convex_functions.html. Titled after the post, described by its summary, and
-// closed with a byline and a link back to the index.
+// closed with a byline and a link back to the home page.
 #for p in posts [
   #page(p.id + ".html", p.title + " — " + site-name,
     description: p.at("summary", default: none), heading: p.title,

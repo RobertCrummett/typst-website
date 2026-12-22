@@ -4,7 +4,7 @@
   summary: "Simulating uniform distributions with discrete distributions.",
 )
 
-#import "../theme.typ": hr
+#import "../layout/page.typ": hr
 
 Simulating uniform distributions on hardware is cool! On
 #link(<probability_theory_change_of_variables>)[a post] I made earlier this

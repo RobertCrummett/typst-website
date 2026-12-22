@@ -4,7 +4,7 @@
   summary: "How to create rotated coordinate reference systems in proj or WKT formats.",
 )
 
-#import "../theme.typ": hr
+#import "../layout/page.typ": hr
 
 Prospect scale surveys are laid out relative to geology, not geography. Most
 survey grids end up rotated with resepct to true north. Processing is easier in

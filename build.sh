@@ -4,7 +4,7 @@
 # is a post and must begin with a `#let meta = (...)` block; drafts/ is never
 # built. Netlify runs this on every push and publishes _site/.
 # Usage: ./build.sh [output-dir]     (default: _site)
-#        NOFIX=name,... ./build.sh  build without those fixes from fixes.typ
+#        NOFIX=name,... ./build.sh  build without those fixes from layout/fixes.typ
 #                                    (NOFIX=all for none of them)
 #        ./build.sh watch            rebuild _site/ on every save
 #        ./build.sh pdf POST         live PDF preview of one post, e.g.
@@ -43,7 +43,7 @@ out="_site"
 [ "$1" = watch ] || out="${1:-_site}"
 mkdir -p "$out"
 rm -f "$out"/*.html   # so deleted posts disappear
-cp -r fonts "$out"/ || exit 1
+cp -r layout/fonts "$out"/ || exit 1   # the math font (layout/fixes.typ)
 # static/ goes to the site root as it is: icons, the web app manifest, ...
 if [ -d static ]; then cp -r static/. "$out"/ || exit 1; fi
 

@@ -4,7 +4,7 @@
   summary: "Small implementation of the Fast Fourier Transform.",
 )
 
-#import "../theme.typ": hr
+#import "../layout/page.typ": hr
 
 I provide a simple example code to compute the Fast Fourier Transform (FFT) of a
 sequence of length $2^n$ where $n$ is an integer. The implementation

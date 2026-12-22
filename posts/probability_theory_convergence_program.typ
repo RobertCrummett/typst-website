@@ -4,7 +4,7 @@
   summary: "C program demonstrating convergence in probability.",
 )
 
-#import "../theme.typ": hr
+#import "../layout/page.typ": hr
 
 Here we write a simple program that demonstrates that a sequence
 of random variables converging in probability will demonstrate

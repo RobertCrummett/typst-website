@@ -8,7 +8,7 @@
 // (`css`, given the relative path back to the site root). Deleting its entry
 // removes all of it; `fixes` at the bottom of this file lists those in use.
 //
-// They work on any Typst HTML page (this site applies them in theme.typ).
+// They work on any Typst HTML page (this site applies them in page.typ).
 // Copy this file and fonts/ (the math font, and numbers taken from it), then
 // in your page template:
 //   #import "fixes.typ"

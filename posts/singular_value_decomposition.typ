@@ -4,7 +4,7 @@
   summary: "Basic interpretation and results concerning the singular value decomposition.",
 )
 
-#import "../theme.typ": hr
+#import "../layout/page.typ": hr
 
 The basic intuition of the singular value decomposition (SVD) is elaborated.
 Some geophysical perspective is drawn in as well, following Dr. William Menke's

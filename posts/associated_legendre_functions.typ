@@ -4,7 +4,7 @@
   summary: "Discussion of alf conventions. Small implementation of fully-normalized, ultra high degree and order alf's.",
 )
 
-#import "../theme.typ": hr
+#import "../layout/page.typ": hr
 
 Associated Legendre functions pop up all over the place in
 mathematical physics, because they form a complete basis

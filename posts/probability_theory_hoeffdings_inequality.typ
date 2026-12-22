@@ -4,7 +4,7 @@
   summary: "This just so happened to come up in research the other day.",
 )
 
-#import "../theme.typ": hr
+#import "../layout/page.typ": hr
 
 The Hoeffding's lemma came up in my research a couple weeks ago. While
 I was familiar by name, I was not familiar by experience; this

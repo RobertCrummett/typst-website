@@ -4,7 +4,7 @@
   summary: "For the love of Lisps",
 )
 
-#import "../theme.typ": hr
+#import "../layout/page.typ": hr
 
 I _love_ Lisp!
 

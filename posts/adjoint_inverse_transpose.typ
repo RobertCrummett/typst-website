@@ -4,7 +4,7 @@
   summary: "Clarification of these operations, for my own sanity.",
 )
 
-#import "../theme.typ": hr
+#import "../layout/page.typ": hr
 
 #show math.equation.where(block: false): box // Prevent inline math from breaking across lines.
 

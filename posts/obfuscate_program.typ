@@ -4,7 +4,7 @@
   summary: "C++ program to format text files for HTML.",
 )
 
-#import "../theme.typ": hr
+#import "../layout/page.typ": hr
 
 The following program will replace characters in text files that may not display correctly
 in HTML files. I wrote it to make including code snippets in my website easier. In vim, you

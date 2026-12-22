@@ -4,7 +4,7 @@
   summary: "An English translation of Kogan, Nazarov and Fridman (1991).",
 )
 
-#import "../theme.typ": hr
+#import "../layout/page.typ": hr
 
 In 1991 R. M. Kogan, I. M. Nazarov and Sh. D. Fridman published the third
 edition of _Основы гамма-спектрометрии природных сред_, aka _Fundamentals of
