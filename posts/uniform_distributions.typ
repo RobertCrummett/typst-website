@@ -113,8 +113,9 @@ double uniform53(uint64_t (*generator)(void)) {
     uint64_t u = generator();
     int n = count_trailing_zeros(u);
     if (n >= 53) return 0.0;
-    uint64_t m = ((u & (u - 1)) >> 1) & ((UINT64_C(1) << 52) - 1);
-    uint64_t bits = m | ((uint64_t)(1022 - n) << 52);
+    uint64_t exponent = ((uint64_t)(1022 - n) << 52);
+    uint64_t mantissa = ((u & (u - 1)) >> 1) & ((UINT64_C(1) << 52) - 1);
+    uint64_t bits = exponent | mantissa;
     double x;
     memcpy(&x, &bits, sizeof x);
     return x;
@@ -125,7 +126,7 @@ This function is a little more involved than the last! The payoff is that
 we double the precision in the range $[0.0, 1.0)$ relative to the previous
 algorithm. Counting the trailing zeros is a way to figure out which floating
 point range in $[0.0, 1.0)$ our grid point falls in --- and conveniently, the
-leading zeros also act as a normalization for the increasing density of
+trailing zeros also act as a normalization for the increasing density of
 floating point ranges closer to zero! We just have to be careful to discard
 the first `1` bit, so that we do not always choose odd bit patterns.
 
@@ -139,9 +140,90 @@ utilize. How could we take advantage of these? We are already using every
 floating point number in the interval $[0.5, 1.0)$. What else can we
 do to increase precision?
 
+Well, we can pull our shift trick again. Instead of computing the uniform
+distribution over the interval $[0.0, 1.0)$, why not use the interval
+$(-0.5, 0.5)$ instead? This trick squeaks out another bit of precision
+through the sign-bit and expecting the user to correctly interpret the
+output:
+
+```c
+double uniform_signed(uint64_t (*generator)(void)) {
+    // Uniform random doubles on a uniform grid in the range (-0.5, 0.5),
+    // excluding the set {0}. The generator function is expected to create
+    // a uniform 64 bit unsigned integer over the range [0, 2^64 - 1].
+    //
+    // The algorithm produces uniformly spaced points over the interval
+    // (-0.5, 0.5) at a precision of 2^{-54}. Zero is not output. Because
+    // endpoints and zeros are not included, there are (2^{54} - 2)
+    // unique outputs.
+    //
+    // This algorithm does not directly produce values over the interval
+    // (0.0, 1.0), but values in that range can be accessed indirectly
+    // by branching on the sign of the output. If greater than zero,
+    // do nothing. If less than zero, treat as the value plus one.
+    // Do not compute plus one manually, rather, write algorithms that
+    // expect this trick. For example, see `log()` and `log1p()`.
+    //
+    //                                     IEEE-754 real number line
+    // <---- -0.5 ---------- 0.0 ----------- 0.5 ---------- 1.0 ---->
+    //           
+    //           uniform_signed output range
+    //
+    //          (============) (=============)
+    //                 \              |
+    //                  \_____________|______________
+    //                                |              \
+    //                                V               V
+    //                         (=============) (=============)
+    //
+    //                              indirect usage range
+    //
+    // <---- -0.5 ---------- 0.0 ----------- 0.5 ---------- 1.0 ---->
+    //
+    //                          == WARNING ==
+    //                             
+    // THE EXTRA BIT OF PRECISION WILL BE LOST TO ROUNDING IF THE USER
+    // EXPLICITLY COMPUTES (uniform_signed() + 1). EXPLICIT EVALUATION
+    // RESULTS IN THE LOSS OF AT LEAST ONE BIT OF PRECISION.
+    uint64_t u;
+    int n;
+    do {
+        // Redraw zero. Avoids +0 and -0 cases, etc. The probability that
+        // the number of zero trailing bits meets or exceeds 53 zeros is
+        // 0.5^{53}, to the probability of this loop ending quickly is
+        // 1 in practice.
+        u = generator();
+        n = count_trailing_zeros(u);
+    } while (n >= 53);
+    uint64_t sign = u & (UINT64_C(1) << 63);
+    uint64_t exponent = ((uint64_t)(1021 - n) << 52);
+    uint64_t mantissa = ((u & (u - 1)) >> 1) & ((UINT64_C(1) << 52) - 1);
+    uint64_t bits = sign | exponent | mantissa;
+    double x;
+    memcpy(&x, &bits, sizeof x);
+    return x;
+}
+```
+
+We keep floating point density of the interval $(0.0, 0.5)$ over the
+entire interval by writing algorithms that implicitly "add one" to the
+input (for example, see `log1p` provided by `math.h`). The function
+never explicitly adds one to the input --- that would immediately reduce
+the floating point precision. Rather, an algorithm that performs this
+operation indirectly is used. Careful use of algorithms with a signed
+uniform distribution function can get us another bit of precision.
+
+Can we go further? The question seems ill-posed at this point. Any
+floating point number range is limited to $2^(53)$ evenly spaced values.
+But we have just seen how to double the precision leveraging symmetries in the
+#IEEE-754 number system and tricky algorithms. If you are willing to
+go down this rabbit trail further, there are still ten bits to get.
+
 TO BE WRITTEN
 
 #hr
+
+= Example: xorshift\* Generator
 
 The `(*generator)` function could be anything. In
 #link(<probability_theory_change_of_variables>)[the post] mentioned above I use
