@@ -43,6 +43,10 @@
       // past the equation's box, so give them room without moving the
       // equation.
       #html.elem("style", "pre, div.equation { overflow-x: auto; }\ndiv.equation { padding: 0.5em 0; margin: -0.5em 0; }")
+      // Browsers shrink monospace text to 13px beside 16px body text. Naming
+      // the font twice switches that off, so code in a sentence matches the
+      // text (or heading) around it. Code blocks keep the smaller size.
+      #html.elem("style", ":not(pre) > code { font-family: monospace, monospace; font-size: 1em; }")
       #let fix-css = fixes.css(prefix)
       #if fix-css != "" { html.elem("style", fix-css) }
     ]
