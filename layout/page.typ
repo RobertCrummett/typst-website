@@ -74,7 +74,7 @@
       // whatever pokes out of it, and fractions and sums reach a few pixels
       // past the equation's box, so give them room without moving the
       // equation.
-      #html.elem("style", "pre, div.equation { overflow-x: auto; }\ndiv.equation { padding: 0.5em 0; margin: -0.5em 0; }")
+      #html.elem("style", "pre, div.equation { overflow-x: auto; }\ndiv.equation { padding: 0.5em 0; margin: -0.5em 0; }\n[role=doc-bibliography] ul { padding-left: 0; }")
       #html.elem("style", text-css(prefix))
       #let fix-css = fixes.css(prefix)
       #if fix-css != "" { html.elem("style", fix-css) }
