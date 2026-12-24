@@ -4,6 +4,7 @@
 // Workarounds for how browsers draw the math live apart, in fixes.typ (next to
 // this file).
 #import "fixes.typ"
+#import "references.typ": references  // for posts to import from here
 #import "fonts/font-ranges.typ": text-range, text-more-range
 
 // Who and where the site is: used in page titles, bylines and canonical URLs.

@@ -4,11 +4,11 @@
   summary: "An English translation of Kogan, Nazarov and Fridman (1991).",
 )
 
-#import "../layout/page.typ": hr
+#import "../layout/page.typ": hr, references
 
 In 1991 R. M. Kogan, I. M. Nazarov and Sh. D. Fridman published the third
 edition of _Основы гамма-спектрометрии природных сред_, aka _Fundamentals of
-Gamma-Ray Spectrometry of Natural Media_. Energoatomizdat printed 800 copies.
+Gamma-Ray Spectrometry of Natural Media_ @kogan-1991. Energoatomizdat printed 800 copies.
 The first edition (1969) was translated into English in 1971 by the Israel
 Program for Scientific Translations; the third edition, rewritten around
 airborne surveys, the gamma field of the surface atmosphere and the Chernobyl
@@ -81,6 +81,21 @@ The authors thank S.~D.~Abramovskaya and L.~A.~Prokhorova for their help in
 preparing the manuscript for publication.
 
 _The Authors._
+
+#hr
+
+#references(```bib
+@book{kogan-1991,
+  author = {Kogan, R. M. and Nazarov, I. M. and {Sh. D. Fridman}},
+  title = {Основы гамма-спектрометрии природных сред [Fundamentals of Gamma-Ray Spectrometry of Natural Media]},
+  edition = {3},
+  publisher = {Energoatomizdat},
+  address = {Moscow},
+  year = {1991},
+  note = {232 pp., in Russian, ISBN 5-283-09022-9},
+  url = {https://search.rsl.ru/en/record/01001603228},
+}
+```)
 
 /*
 = Translation Lessons

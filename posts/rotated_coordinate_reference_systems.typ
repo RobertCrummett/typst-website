@@ -4,7 +4,7 @@
   summary: "How to create rotated coordinate reference systems in proj or WKT formats.",
 )
 
-#import "../layout/page.typ": hr
+#import "../layout/page.typ": hr, references
 
 Prospect scale surveys are laid out relative to geology, not geography. Most
 survey grids end up rotated with resepct to true north. Processing is easier in
@@ -30,7 +30,7 @@ projection center $(phi_c, lambda_c)$ at azimuth $alpha_c$. Scale is true
 along this line. The projection first produces skew coordinates $(u, v)$, with
 $u$ along the initial line and $v$ 90° clockwise from it. These are then
 _rectified_ into eastings and northings by a plane rotation through
-$gamma_c$ [1]:
+$gamma_c$ @iogp:
 
 $
 E &= v cos gamma_c + u sin gamma_c + E_c \
@@ -47,8 +47,8 @@ The two parameters therefore do different jobs:
 
 Setting $gamma_c = 0$ gives $N = u$, so grid north lies along the initial line.
 Setting $gamma_c = alpha_c$ rotates grid north back onto true north at the
-projection center [1]. This is the default PROJ uses when `+gamma` is
-omitted [2], and it is how national grids such as Alaska zone 1 are
+projection center @iogp. This is the default PROJ uses when `+gamma` is
+omitted @omerc, and it is how national grids such as Alaska zone 1 are
 defined. Grid north at the center therefore has azimuth
 
 $ theta = alpha_c - gamma_c. $
@@ -68,7 +68,7 @@ $alpha_c$ starts to matter when the survey is long and narrow, such as a
 regional strip or a corridor several hundred kilometres long. In that case run
 the initial line down the long axis. Hotine's construction itself starts to
 break down several hundred kilometres from the center along the initial line
-[1]. Beyond that, use a different projection or several blocks.
+@iogp. Beyond that, use a different projection or several blocks.
 
 Setting $alpha_c = 0$ makes the initial line a meridian, so the projection is
 transverse Mercator. With PROJ 9.4, `+proj=omerc +alpha=0 +gamma=0` centered
@@ -79,7 +79,7 @@ on the survey, rotated by $theta$". Easy to explain to colleagues.
 = Traps
 
 *Keep $alpha$ in $[-90°, 90°]$.* The formulas use
-$gamma_0 = arcsin(sin alpha_c slash D)$ [1]. Because arcsin only returns
+$gamma_0 = arcsin(sin alpha_c slash D)$ @iogp. Because arcsin only returns
 values in $[-90°, 90°]$, an azimuth outside that range is folded back into it.
 In my tests with PROJ 9.4 and 9.6, `+alpha=120` gave exactly the same projection as
 `+alpha=60`, with true scale along the 60° line rather than the 120° line,
@@ -95,10 +95,10 @@ equator. At 10° S, my test differed from UTM by about 0.1 ppm in scale. At
 0.99938 instead of UTM's 0.99965, a 270 ppm difference. Put `+lat_0` and
 `+lonc` in the middle of the block.
 
-*`+no_rot` means "no rectification", not "no rotation"* [2]. It
+*`+no_rot` means "no rectification", not "no rotation"* @omerc. It
 returns the raw $(u, v)$ skew coordinates. Almost never useful.
 
-*`+no_off` switches to variant A* [2]. In variant A the false easting and
+*`+no_off` switches to variant A* @omerc. In variant A the false easting and
 northing are given at the natural origin, where the initial line crosses the
 equator of the intermediate sphere. That point can be thousands of kilometers
 away. Variant B, the default, puts $(E_c, N_c)$ at the projection center, which
@@ -213,13 +213,13 @@ gdalwarp -t_srs survey.wkt -tr 100 100 -r bilinear tmi_utm.tif tmi_rot.tif
 ```
 
 `cs2cs` accepts a WKT string but not a file name, hence the
-`"$(cat survey.wkt)"` [3].
+`"$(cat survey.wkt)"` @cs2cs.
 
 == 6. Register it in QGIS
 
 Open _Settings › Custom Projections_, choose WKT as the format, paste the
 contents of `survey.wkt`, and click _Validate_. QGIS recommends storing
-custom definitions as WKT rather than PROJ strings [4]. The CRS is saved
+custom definitions as WKT rather than PROJ strings @qgis. The CRS is saved
 in your QGIS user database, not in the project, so send the `.wkt` file
 along with the data when you share it. Then restart QGIS.
 
@@ -247,13 +247,26 @@ smooths short wavelengths. Where you can, transform the located line data (step
 
 #hr
 
-= References
-
-+ IOGP, _Geomatics Guidance Note 7, part 2: Coordinate Conversions and
-  Transformations including Formulas_, Publication 373-7-2, §3.2.4 Oblique
-  Mercator.
-  #link("https://www.iogp.org/bookstore/product/coordinate-conversions-and-transformation-including-formulas/")[iogp.org]
-+ PROJ documentation, _Oblique Mercator_.
-  #link("https://proj.org/en/stable/operations/projections/omerc.html")[proj.org]
-+ PROJ documentation, _cs2cs_.
-  #link("https://proj.org/en/stable/apps/cs2cs.html")[proj.org]
+#references(```bib
+@techreport{iogp,
+  author = {{IOGP}},
+  title = {Geomatics Guidance Note 7, part 2: Coordinate Conversions and Transformations including Formulas},
+  note = {Publication 373-7-2, §3.2.4 Oblique Mercator},
+  url = {https://www.iogp.org/bookstore/product/coordinate-conversions-and-transformation-including-formulas/},
+}
+@online{omerc,
+  author = {{PROJ documentation}},
+  title = {Oblique Mercator},
+  url = {https://proj.org/en/stable/operations/projections/omerc.html},
+}
+@online{cs2cs,
+  author = {{PROJ documentation}},
+  title = {cs2cs},
+  url = {https://proj.org/en/stable/apps/cs2cs.html},
+}
+@online{qgis,
+  author = {{QGIS documentation}},
+  title = {Working with Projections},
+  url = {https://docs.qgis.org/latest/en/docs/user_manual/working_with_projections/working_with_projections.html},
+}
+```)
