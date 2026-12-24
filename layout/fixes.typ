@@ -14,7 +14,7 @@
 //   #import "fixes.typ"
 //   #html.elem("style", fixes.css(""))    in the <head> (or the <body>)
 //   #show: fixes.apply                    around the <body>'s content
-// and publish fonts/NewCMMath-Book*.woff2 with your pages. fixes.css takes
+// and publish fonts/NewCMMath-Book-spaced*.woff2 with your pages. fixes.css takes
 // the path from the page to the folder holding fonts/ ("" if they share one).
 //
 // To see pages without some of them, name them in the nofix input:
@@ -31,15 +31,17 @@
 // display-size integrals and sums, stretch brackets and place scripts.
 // Android ships none, so Chrome there falls back to text fonts and gets all
 // three wrong; other systems each ship a different one. The site brings New
-// Computer Modern Math (Book), the font of Typst's PDFs, from fonts/.
+// Computer Modern Math (Book), the font of Typst's PDFs, from fonts/. In this
+// copy the slanted letters are wider, by the room Typst's PDFs leave after them
+// and browsers don't: without it Y runs into the ] or prime after it.
 // Keep as long as some platform has no math font, or to match the PDFs.
 #let math-font = (
   name: "math-font",
   css: prefix => {
     let face(file, extra) = "@font-face { font-family: \"New Computer Modern Math\"; src: url(\"" + prefix + "fonts/" + file + ".woff2\") format(\"woff2\"); " + extra + "font-display: swap; }\n"
     // Rarer characters are in the -more file, fetched only by pages with any.
-    face("NewCMMath-Book-more", "unicode-range: " + math-more-range + "; ")
-    face("NewCMMath-Book", "unicode-range: " + math-range + "; ")
+    face("NewCMMath-Book-spaced-more", "unicode-range: " + math-more-range + "; ")
+    face("NewCMMath-Book-spaced", "unicode-range: " + math-range + "; ")
     "math { font-family: \"New Computer Modern Math\", math; }"
   },
 )

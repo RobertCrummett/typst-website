@@ -34,7 +34,7 @@ template:
     #html.elem("style", fixes.css(""))    in the <head>
     #show: fixes.apply                    around the <body>
 
-and publish fonts/NewCMMath-Book*.woff2 with your pages. The top
+and publish fonts/NewCMMath-Book-spaced*.woff2 with your pages. The top
 of fixes.typ has the details; delete any entry you do not need.
 
 

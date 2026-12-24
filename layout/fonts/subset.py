@@ -6,7 +6,8 @@
 # font-ranges.typ. Characters in neither file show in the reader's own font.
 # Needs fontTools and brotli:
 #     python subset.py FOLDER_WITH_THE_OTF_FILES
-import os, subprocess, sys
+import os, subprocess, sys, tempfile
+from letter_widths import widened
 
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 src = sys.argv[1]
@@ -39,8 +40,14 @@ for f in ["NewCM10-Book", "NewCM10-BookItalic", "NewCM10-Bold", "NewCM10-BoldIta
     subset(f, chars(TEXT), text, f)
 for f in ["NewCM10-Book", "NewCM10-BookItalic"]:
     subset(f, chars(TEXT_MORE), text, f + "-more")
-subset("NewCMMath-Book", chars(MATH), math, "NewCMMath-Book")
-subset("NewCMMath-Book", chars(MATH_ALL) - chars(MATH), math, "NewCMMath-Book-more")
+# The math font also gets wider slanted letters (letter_widths.py). Browsers keep
+# fonts for a week, and pages rely on these widths, so if the widths ever change,
+# change the name too (here, in fixes.typ and in the README).
+with tempfile.TemporaryDirectory() as folder:
+    spaced = os.path.join(folder, "spaced")
+    widened(os.path.join(src, "NewCMMath-Book.otf"))[0].save(spaced + ".otf")
+    subset(spaced, chars(MATH), math, "NewCMMath-Book-spaced")
+    subset(spaced, chars(MATH_ALL) - chars(MATH), math, "NewCMMath-Book-spaced-more")
 
 def css(wanted):
     runs = []

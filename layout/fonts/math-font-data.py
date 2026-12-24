@@ -4,11 +4,11 @@
 # it the full font, not the .woff2 files here, which hold parts of it:
 #     python math-font-data.py NewCMMath-Book.otf > math-font-data.typ
 import os, sys
-from fontTools.ttLib import TTFont
 from fontTools.pens.boundsPen import BoundsPen
+from letter_widths import widened
 
 FONT = sys.argv[1]
-f = TTFont(FONT)
+f, added = widened(FONT)  # as the site's font is
 cmap, glyphs, hmtx, math = f.getBestCmap(), f.getGlyphSet(), f["hmtx"], f["MATH"].table
 em = f["head"].unitsPerEm
 const = {k: getattr(math.MathConstants, k) for k in dir(math.MathConstants) if k[0].isupper()}
@@ -58,7 +58,8 @@ def script_shift(g):
     chrome_up = max(up, ascent - c("SuperscriptBaselineDropMax"))
     sub_kern = max(kern_at(g, "BottomRight", sub_ascent - down), kern_at(g, "BottomRight", down - descent))
     sup_kern = max(kern_at(g, "TopRight", ascent - up), kern_at(g, "TopRight", up - sup_descent))
-    return (sub_kern / em, (chrome_down - down) / em, (italic.get(g, 0) + sup_kern) / em, (chrome_up - up) / em)
+    # A subscript goes where the letter's own width ends, before the room added.
+    return ((sub_kern - added.get(g, 0)) / em, (chrome_down - down) / em, (italic.get(g, 0) + sup_kern) / em, (chrome_up - up) / em)
 
 def table(name, rows, width=74):
     out, line = [], ""
