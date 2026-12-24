@@ -1,8 +1,10 @@
-// Page chrome and shared helpers. Plain HTML with browser-default styling:
+// Page chrome and shared helpers. Plain HTML with mostly browser-default styling:
 // an <h1> page title, <h2>/<h3> for = and == headings (Typst's default in
-// HTML export), <hr> rules, and a few lines of CSS. Workarounds for how
-// browsers draw the math live apart, in fixes.typ (next to this file).
+// HTML export), <hr> rules, the site's own fonts, and a few lines of CSS.
+// Workarounds for how browsers draw the math live apart, in fixes.typ (next to
+// this file).
 #import "fixes.typ"
+#import "fonts/font-ranges.typ": text-range, text-more-range
 
 // Who and where the site is: used in page titles, bylines and canonical URLs.
 #let site-name = "Robert Nate Crummett"
@@ -18,6 +20,35 @@
 // Horizontal rule, for use in posts: #hr. A <hr> on the site, and a plain line
 // when a post is compiled on its own to PDF for previewing.
 #let hr = context if target() == "html" { html.elem("hr") } else { line(length: 100%) }
+
+// The site brings its text and code fonts, New Computer Modern, so every
+// browser draws the same letters, and they match the math (see math-font in
+// fixes.typ). Pages must not wait for them:
+// - The files are small, and a browser fetches only those a page uses.
+//   fonts/subset.py makes them and explains the -more file.
+// - font-display: swap shows the text at once in a font the reader already
+//   has. The Fallback fonts are those, scaled to New Computer Modern's widths,
+//   so the page hardly moves when the real font arrives.
+#let text-css(prefix) = {
+  let face(family, file, extra) = "@font-face { font-family: \"" + family + "\"; src: url(\"" + prefix + "fonts/" + file + ".woff2\") format(\"woff2\"); " + extra + "font-display: swap; }\n"
+  let fallback(family, fonts, scale, extra: "") = "@font-face { font-family: \"" + family + "\"; src: " + fonts.map(f => "local(\"" + f + "\")").join(", ") + "; " + extra + "size-adjust: " + str(scale) + "%; }\n"
+  // Without both ranges, Firefox and Safari fetch the -more files needlessly.
+  face("New Computer Modern", "NewCM10-Book-more", "unicode-range: " + text-more-range + "; ")
+  face("New Computer Modern", "NewCM10-BookItalic-more", "font-style: italic; unicode-range: " + text-more-range + "; ")
+  face("New Computer Modern", "NewCM10-Book", "unicode-range: " + text-range + "; ")
+  face("New Computer Modern", "NewCM10-BookItalic", "font-style: italic; unicode-range: " + text-range + "; ")
+  face("New Computer Modern", "NewCM10-Bold", "font-weight: bold; ")
+  face("New Computer Modern", "NewCM10-BoldItalic", "font-weight: bold; font-style: italic; ")
+  face("New Computer Modern Mono", "NewCMMono10-Regular", "")
+  fallback("Text Fallback", ("Times New Roman", "Times", "Liberation Serif"), 110.3)
+  fallback("Text Fallback", ("Times New Roman Bold", "Times Bold", "Liberation Serif Bold"), 118.2, extra: "font-weight: bold; ")
+  fallback("Code Fallback 1", ("Consolas",), 95.5)
+  fallback("Code Fallback 2", ("Menlo Regular", "Menlo", "DejaVu Sans Mono", "Courier New"), 87.3)
+  "body { font-family: \"New Computer Modern\", \"Text Fallback\", serif; line-height: 1.3; }\n"
+  // Browsers shrink fonts named only "monospace"; sizes are set here instead.
+  "code, pre { font-family: \"New Computer Modern Mono\", \"Code Fallback 1\", \"Code Fallback 2\", monospace; font-size: 1em; }\n"
+  "pre { font-size: 0.875em; }"
+}
 
 // A full page. `prefix` is the relative path back to the site root.
 // `title` is the browser-tab and search-result headline, `description` the
@@ -43,10 +74,7 @@
       // past the equation's box, so give them room without moving the
       // equation.
       #html.elem("style", "pre, div.equation { overflow-x: auto; }\ndiv.equation { padding: 0.5em 0; margin: -0.5em 0; }")
-      // Browsers shrink monospace text to 13px beside 16px body text. Naming
-      // the font twice switches that off, so code in a sentence matches the
-      // text (or heading) around it. Code blocks keep the smaller size.
-      #html.elem("style", ":not(pre) > code { font-family: monospace, monospace; font-size: 1em; }")
+      #html.elem("style", text-css(prefix))
       #let fix-css = fixes.css(prefix)
       #if fix-css != "" { html.elem("style", fix-css) }
     ]

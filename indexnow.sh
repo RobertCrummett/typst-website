@@ -23,11 +23,23 @@ if [ -z "$site" ] || [ -z "$key" ]; then
     exit 1
 fi
 
+# The HTTP status of a request, 000 if there was no answer. Some versions of
+# Git for Windows (2.45, for one) come with a curl that fails on https
+# addresses, so when curl gets no answer, try again with Windows' own.
+http_status() {
+    answer=$(curl -s -o /dev/null -w '%{http_code}' "$@")
+    wincurl=/c/Windows/System32/curl.exe
+    if [ "$answer" = 000 ] && [ -x "$wincurl" ]; then
+        answer=$("$wincurl" -s -o /dev/null -w '%{http_code}' "$@")
+    fi
+    echo "$answer"
+}
+
 deadline=$(( $(date +%s) + 900 ))
 urls=""
 for path in "$@"; do
     url="$site/${path#/}"
-    while code=$(curl -s -o /dev/null -w '%{http_code}' "$url")
+    while code=$(http_status "$url")
           [ "$code" != 404 ] && [ "$(date +%s)" -lt "$deadline" ]; do
         sleep 20
     done
@@ -39,7 +51,7 @@ for path in "$@"; do
 done
 [ -n "$urls" ] || exit 1
 
-status=$(curl -s -o /dev/null -w '%{http_code}' \
+status=$(http_status \
     -H 'Content-Type: application/json; charset=utf-8' \
     --data "{\"host\":\"${site#https://}\",\"key\":\"$key\",\"keyLocation\":\"$site/indexnow.txt\",\"urlList\":[$urls]}" \
     https://api.indexnow.org/indexnow)

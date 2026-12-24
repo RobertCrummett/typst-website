@@ -14,7 +14,7 @@
 //   #import "fixes.typ"
 //   #html.elem("style", fixes.css(""))    in the <head> (or the <body>)
 //   #show: fixes.apply                    around the <body>'s content
-// and publish fonts/NewCMMath-Book.woff with your pages. fixes.css takes
+// and publish fonts/NewCMMath-Book*.woff2 with your pages. fixes.css takes
 // the path from the page to the folder holding fonts/ ("" if they share one).
 //
 // To see pages without some of them, name them in the nofix input:
@@ -24,6 +24,7 @@
 // Numbers taken from the math font (accent spots, script offsets) are in
 // fonts/math-font-data.typ, which fonts/math-font-data.py writes.
 #import "fonts/math-font-data.typ": accent-shift, script-shift
+#import "fonts/font-ranges.typ": math-range, math-more-range
 
 // --- math-font --------------------------------------------------------------
 // Browsers need a font made for math (one with an OpenType MATH table) to draw
@@ -34,7 +35,13 @@
 // Keep as long as some platform has no math font, or to match the PDFs.
 #let math-font = (
   name: "math-font",
-  css: prefix => "@font-face { font-family: \"New Computer Modern Math\"; src: url(\"" + prefix + "fonts/NewCMMath-Book.woff\") format(\"woff\"); }\nmath { font-family: \"New Computer Modern Math\", math; }",
+  css: prefix => {
+    let face(file, extra) = "@font-face { font-family: \"New Computer Modern Math\"; src: url(\"" + prefix + "fonts/" + file + ".woff2\") format(\"woff2\"); " + extra + "font-display: swap; }\n"
+    // Rarer characters are in the -more file, fetched only by pages with any.
+    face("NewCMMath-Book-more", "unicode-range: " + math-more-range + "; ")
+    face("NewCMMath-Book", "unicode-range: " + math-range + "; ")
+    "math { font-family: \"New Computer Modern Math\", math; }"
+  },
 )
 
 // --- math-size --------------------------------------------------------------

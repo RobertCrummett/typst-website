@@ -10,6 +10,13 @@
 [build.environment]
   TYPST_VERSION = "0.15.1"   # keep in step with `typst --version` locally
 
+# Browsers may keep the fonts for a week without asking again, and after that
+# use their copy while they check for a new one.
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=31536000"
+
 # Posts used to live under /thoughts/; keep old links and search results working.
 [[redirects]]
   from = "/thoughts/*"
