@@ -1,5 +1,5 @@
 #let meta = (
-  title: "Probability Theory — Hoeffding's Inequality",
+  title: "Hoeffding's Inequality",
   date: "12-7-26",
   summary: "This just so happened to come up in research the other day.",
 )

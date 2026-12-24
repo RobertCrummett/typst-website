@@ -7,7 +7,7 @@
 #import "../layout/page.typ": hr
 
 Simulating uniform distributions on hardware is cool! On
-#link(<probability_theory_change_of_variables>)[a post] I made earlier this
+#link(<change_of_variables>)[a post] I made earlier this
 year, I include a uniform random number function, that has a comment
 similar to the comment in the function below:
 
@@ -226,7 +226,7 @@ TO BE WRITTEN
 = Example: xorshift\* Generator
 
 The `(*generator)` function could be anything. In
-#link(<probability_theory_change_of_variables>)[the post] mentioned above I use
+#link(<change_of_variables>)[the post] mentioned above I use
 the Mersenne Twister algorithm. For diversity's sake, we could use the
 xorshift\* algorithm instead.
 

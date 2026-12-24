@@ -1,5 +1,5 @@
 #let meta = (
-  title: "Probability Theory — A Random Thought Regarding Change of Variables",
+  title: "A Random Thought Regarding Change of Variables",
   date: "02-18-26",
   summary: "The change of variables formulas as a tool to remove codebase complexity.",
 )

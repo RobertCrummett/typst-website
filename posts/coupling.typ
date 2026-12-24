@@ -1,5 +1,5 @@
 #let meta = (
-  title: "Probability Theory — Coupling",
+  title: "Coupling",
   date: "09-07-26",
   summary: "A basic introduction to coupling, with an eye toward Markov processes and optimal transport.",
 )

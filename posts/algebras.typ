@@ -1,5 +1,5 @@
 #let meta = (
-  title: "Probability Theory — Algebras",
+  title: "Algebras",
   date: "1-4-26",
   summary: "Simple results concerning algebras.",
 )

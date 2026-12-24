@@ -1,5 +1,5 @@
 #let meta = (
-  title: "Probability Theory — Convergence",
+  title: "Convergence",
   date: "1-12-26",
   summary: "Random variables can converge to each other in different ways.",
 )

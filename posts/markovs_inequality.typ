@@ -1,5 +1,5 @@
 #let meta = (
-  title: "Probability Theory — Markov's Inequality",
+  title: "Markov's Inequality",
   date: "1-12-26",
   summary: "An upper bound for non-negative functions of random variables.",
 )
