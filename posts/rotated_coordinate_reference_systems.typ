@@ -1,35 +1,34 @@
 #let meta = (
   title: "Rotated Coordinate Reference Systems",
   date: "07-17-26",
-  summary: "How to create rotated coordinate reference systems in proj or WKT formats.",
+  summary: "How to create rotated coordinate reference systems in PROJ or WKT formats.",
 )
 
 #import "../layout/page.typ": hr, references
 
 Prospect scale surveys are laid out relative to geology, not geography. Most
-survey grids end up rotated with resepct to true north. Processing is easier in
-a survey-aligned frame. Line-based filters such as decorrugation and
-microlevelling expect the lines to run along a grid axis. Directional
-derivatives along and across strike become plain $x$ and $y$ derivatives. A
-rectangular block wastes no padding in an FFT.
+survey grids end up rotated with respect to true north. Processing is easier in
+a survey-aligned frame. However, documentation is sometimes cryptic and the
+problems associated with working in oblique reference frames can appear opaque.
 
-There is no "rotated UTM" in the EPSG registry, and GIS software cannot rotate
-a projected CRS for you. The standard workaround is the
-_Hotine Oblique Mercator_ projection (EPSG method 9815, "variant B"). It is a
-conformal projection with two angles: one that rotates the projection and one
-that rotates the grid. This post explains the two angles, shows how to build
-the CRS on the command line with PROJ, and lists the traps I fell into.
+This post details what I know about rotated coordinate reference systems (CRS),
+and how to work with them effectively. The standard CRS is the Hotine Oblique
+Mercator projection (#link("https://epsg.io/9815-method")[EPSG 9815, "variant
+B"]). It is a conformal projection with two angles: one that rotates the
+projection and one that rotates the grid. This post explains the two angles,
+shows how to create the CRS with standard tools (PROJ), and lists the traps I
+have fallen for.
 
 #hr
 
-= The Two Angles
+= A Tale of Two Angles
 
 Hotine first projects the ellipsoid onto a cylinder that touches the earth
 along a great-circle-like _initial line_. The initial line passes through the
-projection center $(phi_c, lambda_c)$ at azimuth $alpha_c$. Scale is true
+projection center $(phi_c, lambda_c)$ with azimuth $alpha_c$. Scale is true
 along this line. The projection first produces skew coordinates $(u, v)$, with
-$u$ along the initial line and $v$ 90° clockwise from it. These are then
-_rectified_ into eastings and northings by a plane rotation through
+$u$ along the initial line and $v$ positive 90° clockwise from it. These are
+then _rectified_ into eastings and northings by a plane rotation through
 $gamma_c$ @iogp:
 
 $
@@ -37,123 +36,120 @@ E &= v cos gamma_c + u sin gamma_c + E_c \
 N &= u cos gamma_c - v sin gamma_c + N_c
 $
 
-The two parameters therefore do different jobs:
+So $alpha_c$ and $gamma_c$ do totally different jobs. `+alpha` ($alpha_c$,
+azimuth of initial line) is a projection choice. It sets where the scale is
+true, so it controls distortion. On the other hand, `+gamma` ($gamma_c$, the
+angle from rectified to skew grid) is a grid choice. It rotates the final $(E,
+N)$ axes in the plane and has no effect on distortion.
 
-- `+alpha` ($alpha_c$, Azimuth of initial line) is a projection choice.
-  It sets where the scale is true, so it controls distortion.
-- `+gamma` ($gamma_c$, Angle from Rectified to Skew Grid) is a grid choice.
-  It rotates the final $(E, N)$ axes in the plane and has no effect on
-  distortion.
+Let $gamma_c = 0$ gives $N = u$, and grid north lies along the initial line.
+Let $gamma_c = alpha_c$, and grid north rotates back to true north at the
+projection center @iogp. Default behavior in PROJ is to let an omitted `+gamma`
+argument be equal to the specified `+alpha` argument @omerc.
 
-Setting $gamma_c = 0$ gives $N = u$, so grid north lies along the initial line.
-Setting $gamma_c = alpha_c$ rotates grid north back onto true north at the
-projection center @iogp. This is the default PROJ uses when `+gamma` is
-omitted @omerc, and it is how national grids such as Alaska zone 1 are
-defined. Grid north at the center therefore has azimuth
+In general, grid north at the center of the projection has azimuth $theta$,
 
 $ theta = alpha_c - gamma_c. $
 
-By default, $alpha_c = gamma_c$. In practice, choose $theta$ to be the survey
-grid orientation, and $alpha_c$ to control the distortion.
+In practice, choose $theta$ to be the survey grid orientation, and $alpha_c$ to
+minimize distortion.
 
-== Which $alpha$ to choose
+= Selecting $alpha$
 
 For prospect scale work the choice hardly matters. With `+k=1` and the center
 on the survey, the point scale factor 50 km off the initial line is about
 $1 + d^2 slash 2R^2 approx 1.00003$, or 30 ppm. That is 3 mm across a 100 m
-cell. In the example below, a 20 km step along the initial line maps to
-exactly 20,000.00 m. A 20 km step perpendicular to it maps to 20,000.03 m.
+cell, _in the worst case_.
 
 $alpha_c$ starts to matter when the survey is long and narrow, such as a
-regional strip or a corridor several hundred kilometres long. In that case run
+regional strip or a corridor several hundred kilometers long. In that case run
 the initial line down the long axis. Hotine's construction itself starts to
 break down several hundred kilometres from the center along the initial line
 @iogp. Beyond that, use a different projection or several blocks.
 
-Setting $alpha_c = 0$ makes the initial line a meridian, so the projection is
-transverse Mercator. With PROJ 9.4, `+proj=omerc +alpha=0 +gamma=0` centered
-on my test survey agreed with `+proj=tmerc` on the same center to 0.1 mm at
-50 km. So `+alpha=0 +gamma=-theta` is effectively "transverse Mercator centered
-on the survey, rotated by $theta$". Easy to explain to colleagues.
+Setting $alpha_c = 0$ makes the initial line a meridian, the projection is
+equivalent to a transverse Mercator. So `+alpha=0 +gamma=-theta` is effectively
+"transverse Mercator centered on the survey, rotated by $theta$". Easy to
+explain to colleagues.
 
 = Traps
 
-*Keep $alpha$ in $[-90°, 90°]$.* The formulas use
-$gamma_0 = arcsin(sin alpha_c slash D)$ @iogp. Because arcsin only returns
-values in $[-90°, 90°]$, an azimuth outside that range is folded back into it.
-In my tests with PROJ 9.4 and 9.6, `+alpha=120` gave exactly the same projection as
-`+alpha=60`, with true scale along the 60° line rather than the 120° line,
-and PROJ gave no warning. A line has two azimuths, so use the equivalent
-value $alpha - 180°$: here, `+alpha=-60`.
+Keep $alpha$ in $[-90°, 90°]$. The formulas use $gamma_0 = arcsin(sin alpha_c
+slash D)$ @iogp. Because arcsin only returns values in $[-90°, 90°]$, an
+azimuth outside that range is folded back into it. In my tests, `+alpha=120`
+gave exactly the same projection as `+alpha=60`, with true scale along the 60°
+line rather than the 120° line. PROJ gave no warning. A line has two azimuths,
+so use the equivalent value $alpha - 180°$: here, `+alpha=-60`.
 
-*Center the projection on the survey.* You might try to imitate UTM by
-placing the center at the zone's origin (latitude 0, central meridian,
-`+alpha=0`, `+k=0.9996`) and then rotating. Because Hotine passes through an
-intermediate sphere fitted at the center, this only matches UTM near the
-equator. At 10° S, my test differed from UTM by about 0.1 ppm in scale. At
-40.5° N, the coordinates were off by about 250 m, and the scale factor was
-0.99938 instead of UTM's 0.99965, a 270 ppm difference. Put `+lat_0` and
-`+lonc` in the middle of the block.
+You might try to imitate UTM by placing the center at the zone's origin
+(latitude 0, central meridian, `+alpha=0`, `+k=0.9996`) and then rotating.
+Because Hotine passes through an intermediate sphere fitted at the center, this
+only matches UTM near the equator. Specify `+lat_0` and `+lonc` in the middle
+of the grid.
 
-*`+no_rot` means "no rectification", not "no rotation"* @omerc. It
-returns the raw $(u, v)$ skew coordinates. Almost never useful.
+`+no_rot` means "no rectification", not "no rotation" @omerc. It
+returns the raw $(u, v)$ skew coordinates. You only need it if you know that
+you need it.
 
-*`+no_off` switches to variant A* @omerc. In variant A the false easting and
+`+no_off` switches to variant A @omerc. In variant A the false easting and
 northing are given at the natural origin, where the initial line crosses the
 equator of the intermediate sphere. That point can be thousands of kilometers
-away. Variant B, the default, puts $(E_c, N_c)$ at the projection center, which
-is what you want.
+away. Variant B, the default, puts $(E_c, N_c)$ at the projection center.
+I think variant B is usually more useful for local CRS work.
 
-*The scale factor.* `+k=1` makes distances true at the center. A UTM grid is not
-true scale. At my test center, 63 km east of the central meridian, UTM's point
-scale factor is 0.99965, a 350 ppm difference, or about 17 m over 50 km. If the
+`+k=1` makes distances true at the center. A UTM grid is not true scale. If the
 rotated coordinates must match an existing UTM dataset in scale, set `+k` to
-UTM's point scale factor at the center. You can read it from `proj -V` (see
-below).
+UTM's point scale factor at the center. The scale facotr for an existing
+CRS can be read from `proj -V` (see below).
 
-= Building One on the Command Line
+#hr
 
-Everything below uses the PROJ command-line tools (`cs2cs`, `projinfo`,
-`proj`, `geod`) and GDAL. The survey is invented: a block in UTM zone 11N
-(EPSG:32611) centerd at 563,550 E, 4,483,525 N, with flight lines at 120° and
-tie lines at 30°. I tested the commands with PROJ 9.4 and 9.6 and GDAL 3.10.
-On Windows, QGIS ships all of these tools: open the _OSGeo4W Shell_ that
-comes with it. The snippets use POSIX shell syntax, so translate the
-variables and pipes if you run them in `cmd`.
+= Example: PROJ Definition
 
-== 1. Find the center in latitude and longitude
+I use PROJ command-line tools (`cs2cs`, `projinfo`, `proj`, `geod`) and GDAL.
+
+Here is a hypothetical grid in UTM zone 11N,
+#link("https://epsg.io/32611")[EPSG:32611]), centerd at 563,550 E, 4,483,525 N.
+It is a hypothetical airborne survey, with flight traverses oriented at at 120°
+and 30° with respect to true north. 
+
+=== 1. Compute the Center of the New CRS
 
 ```sh
 echo "563550.68 4483524.87" | cs2cs -d 6 EPSG:32611 EPSG:4326
 # 40.500000  -116.250000   (lat lon!)
 ```
 
-== 2. Write the PROJ string
+=== 2. Writing the PROJ String
 
-Use $theta = 30°$ and the transverse Mercator form ($alpha_c = 0$, so
-$gamma_c = -30°$). Choose a false origin at the center that keeps every
-coordinate positive and cannot be mistaken for UTM:
+I choose $theta = 30°$, to align with the flight lines, and we will use the
+transverse Mercator form of the oblique Mercator (that means $alpha_c = 0$, so
+$gamma_c = -30°$). This leads to
 
 ```sh
 OMERC="+proj=omerc +lat_0=40.5 +lonc=-116.25 +alpha=0 +gamma=-30 +k=1 +x_0=500000 +y_0=1000000 +datum=WGS84 +units=m +no_defs +type=crs"
 ```
 
-== 3. Check the axes before trusting it
+I choose to use a false origin at the center that keeps every coordinate
+positive and cannot be mistaken for UTM, specified by `x_0` and `y_0`.
 
-Use `geod` to step 20 km from the center along the flight-line and tie-line
-azimuths, then project those points. A flight-line step should change only
-$x$, and a tie-line step only $y$:
+=== 3. Sanity Check
+
+Use `geod` to step 20 kilometers from the center along the flight-line and
+tie-line azimuths, then project those points. A flight-line step should change
+only $x$, and a tie-line step only $y$.
 
 ```sh
 printf "40.5 -116.25 120 20000\n40.5 -116.25 30 20000\n" \
-  | geod +ellps=WGS84 -f %.8f | awk '{print $2, $1}' \
+  | geod +ellps=WGS84 -f %.8f | awk '{print $2, $1}'     \
   | cs2cs -d 2 +proj=longlat +datum=WGS84 +to $OMERC
 # 520000.02  999999.99    <- along flight lines: x only
 # 499999.99  1020000.01   <- along tie lines:    y only
 ```
 
-(`$OMERC` is left unquoted on purpose: with `+to`, each `+` parameter has to
-be a separate argument.)
+I swap the order of longitude and latitude with `awk`. `$OMERC` is left
+unquoted on purpose: with `+to`, each `+` parameter has to be a separate
+argument.
 
 `proj -V` reports the scale factor and convergence at any point:
 
@@ -164,15 +160,15 @@ echo "-116.0 40.7" | proj -V $OMERC
 # Convergence : 30d9'46.891" [ 30.16302521 ]
 ```
 
-== 4. Export WKT
+=== 4. Export WKT
 
-Most GIS software prefers WKT. Ask `projinfo` for WKT2 for QGIS and GDAL,
-and for ESRI WKT1 if you need a shapefile `.prj` that ArcGIS reads:
+Most GIS software today accepts WKT CRS definitions. Ask `projinfo` for WKT2
+for QGIS and GDAL, and for ESRI WKT1 if you need a shapefile `.prj` that ArcGIS
+reads:
 
 ```sh
 projinfo -q -o WKT2_2019 "$OMERC" > survey.wkt
 projinfo -q -o WKT1_ESRI "$OMERC" > survey.prj
-# GDAL equivalent: gdalsrsinfo -o wkt_esri survey.wkt
 ```
 
 The WKT2 output names the method and both angles explicitly:
@@ -199,7 +195,7 @@ PARAMETER["Longitude_Of_Center",-116.25],PARAMETER["Latitude_Of_Center",40.5],
 PARAMETER["XY_Plane_Rotation",-30.0]
 ```
 
-== 5. Move data into it
+=== 5. Project Real Data
 
 ```sh
 # point / line data (x y z), from UTM
@@ -212,38 +208,44 @@ ogr2ogr -t_srs survey.wkt outline_rot.shp outline_utm.shp
 gdalwarp -t_srs survey.wkt -tr 100 100 -r bilinear tmi_utm.tif tmi_rot.tif
 ```
 
-`cs2cs` accepts a WKT string but not a file name, hence the
-`"$(cat survey.wkt)"` @cs2cs.
+`cs2cs` accepts a WKT string but not a file name, hence the `"$(cat
+survey.wkt)"` @cs2cs.
 
-== 6. Register it in QGIS
+== 6. Register in QGIS
+
+This comment is likely to depreciate quickly as QGIS updates. This comment
+is for QGIS 3 and early QGIS 4. 
 
 Open _Settings › Custom Projections_, choose WKT as the format, paste the
 contents of `survey.wkt`, and click _Validate_. QGIS recommends storing
 custom definitions as WKT rather than PROJ strings @qgis. The CRS is saved
 in your QGIS user database, not in the project, so send the `.wkt` file
-along with the data when you share it. Then restart QGIS.
+along with the data when you share it. Restart QGIS to use the new CRS.
+
+#hr
 
 = Miscellaneous Remarks
 
 Magnetic declination is measured from true north. Reduction to the pole and
 other inclination/declination-dependent filters need the declination relative
-to the grid $y$ axis,
+to grid north,
 
 $ D_"grid" = D_"true" - c, $
 
-where $c$ is the convergence (the azimuth of grid north) reported by
-`proj -V`. In a grid rotated by $theta$, $c approx theta$ at the center, so a
-declination of $+11°$ becomes $11° - 30° = -19°$ in the example. Inclination
-does not change. UTM has convergence too (0.49° at my test center), so the
-same correction applies, just smaller.
+where $c$ is the convergence (the azimuth of grid north) reported by `proj -V`.
+In a grid rotated by $theta$, $c approx theta$ at the center, so a true
+declination of $+11°$ becomes a grid declination of $11° - 30° = -19°$.
+Inclination does not change. UTM has convergence too, so the same correction
+applies.
 
 Survey reports often give flight-line directions in UTM grid azimuth, not true
 azimuth. At 0.49° convergence, a line at 120° grid is at about 120.5° true. Over
-a 20 km line the difference is about 170 m sideways.
+a 20 kilometers line the difference is about 170 m sideways. Beware!
 
 Running `gdalwarp` on an existing UTM grid interpolates it a second time and
 smooths short wavelengths. Where you can, transform the located line data (step
-5) and grid it directly in the rotated CRS.
+5) and grid it directly in the rotated CRS. Maybe that is too obvious to write on
+a post like this, but whatever. I have done this wrong before.
 
 #hr
 
