@@ -116,4 +116,6 @@ builds the site, is dedicated to the public domain under CC0
 asking or giving credit. Two things here are not mine to give
 away: the math font in ./layout/fonts/ (GUST Font License), and
 the preface in posts/translation_gamma_ray_spectrometry.typ, a
-translation of Kogan, Nazarov and Fridman's own text.
+translation of Kogan, Nazarov and Fridman's own text. The
+sublime-syntax file for Scheme dialects is distributed under the
+MIT license, https://github.com/absop/ST-Scheme/tree/master?tab=MIT-1-ov-file

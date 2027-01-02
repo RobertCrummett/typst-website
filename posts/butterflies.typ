@@ -25,7 +25,7 @@ interpreter to
 these projects may interest you. I would encourage the reader to simply
 understand the syntax; running these codes is less relevant.
 
-```lisp
+```scheme
 ;;; Boilerplate
 
 (define (iota n)
@@ -55,7 +55,7 @@ where $W_N = exp(-2 pi i slash N)$ is the primitive $N$th root of unity.
 More commonly, $W_N$ is called a twiddle factor. It is so called "root of
 unity" because $W_N^N = 1$. Here is an implementation we can think about:
 
-```lisp
+```scheme
 (define pi 3.14159265358979323846)
 
 (define (twiddle n k)
@@ -124,7 +124,7 @@ $ X_(k + N slash 2) = E_k - W_N^k O_k. $
 This idea can be repeated until the base case (an input of length one). This is
 why the input $x$ must have a length of a power of two.
 
-```lisp
+```scheme
 (define (evens xs)
   "The subsequence at even indices: x_0, x_2, x_4, ..."
   (if (null? xs) '() (cons (car xs) (evens (cddr xs)))))
@@ -201,7 +201,7 @@ apply the butterfly during recombination, here we compute the `sums` and
 twiddled `diffs` *before* recursing, and simply `interleave` the even and odd
 results on the way back up.
 
-```lisp
+```scheme
 (define (zip f xs ys)
   "Apply F elementwise to two lists of the same length."
   (if (null? xs)

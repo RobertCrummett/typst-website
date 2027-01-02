@@ -4,6 +4,7 @@
 // Workarounds for how browsers draw the math live apart, in fixes.typ (next to
 // this file).
 #import "fixes.typ"
+#import "syntax.typ"
 #import "references.typ": references  // for posts to import from here
 #import "fonts/font-ranges.typ": text-range, text-more-range
 
@@ -81,6 +82,7 @@
     ]
     #html.elem("body")[
       #show: fixes.apply
+      #show: syntax.apply
       // Safari sizes <math> to its content and ignores overflow on it, so
       // each display equation gets a <div> to scroll in.
       #show math.equation.where(block: true): it => html.elem("div", attrs: (class: "equation"), it)
