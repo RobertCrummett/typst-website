@@ -240,5 +240,5 @@ results on the way back up.
 ```
 
 Again, this algorithm is $O(n log(n))$. `zip`, `zip3`, and `interleave` are
-linear in there arguments. The routines `take` and `drop` perform the geometric
+linear in their arguments. The routines `take` and `drop` perform the geometric
 sequence length reduction.
