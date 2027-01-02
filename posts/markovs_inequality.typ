@@ -4,7 +4,7 @@
   summary: "An upper bound for non-negative functions of random variables.",
 )
 
-Most inequalities in the thoery of probability follow from Markov's inequality.
+Most inequalities in the theory of probability follow from Markov's inequality.
 It is a fundamental starting point for other results, so it pays to know it
 carefully.
 
@@ -17,7 +17,7 @@ $ bb(P)(Z >= t) <= (bb(E) Z) / t. $
 This proof I learned from John Duchi of Stanford. By definition, $bb(P)(Z >= t)
 = bb(E) bb(I)_({Z >= t})$. The key here is to notice that $Z slash t >=
 bb(I)_({Z >= t})$ for all $Z >= 0$ and $t > 0$. Consider the case $Z slash t >=
-1$ and $Z slash t < 1$, and the result follows. Thus $bb(E) bb(I)_({Z >= t}) <=
+1$ and $Z slash t < 1$, and the result follows. Thus, $bb(E) bb(I)_({Z >= t}) <=
 bb(E)(Z slash t) = bb(E) Z slash t$, the result. $qed$
 
 What is so powerful about this? What I have observed is that folks leverage
@@ -40,7 +40,7 @@ Whoa! Is that really Markov's inequality? Sure is. Notice we did not require $Z
 $ bb(P)(Z >= bb(E) Z + t quad "or" quad Z <= bb(E) Z - t) = bb(P)((Z - bb(E) Z)^2 >= t^2 ). $
 
 Now it is clear we are dealing with a non-negative random variable. For $t^2 >
-0$, we invoke Markov's ineqality and $Z in cal(L)^2$ to see the famous result
+0$, we invoke Markov's inequality and $Z in cal(L)^2$ to see the famous result
 in a new light
 
 $ bb(P)((Z - bb(E) Z)^2 >= t^2 ) <= ( bb(E) (Z - bb(E) Z)^2 ) / t^2 = Var(Z) / t^2. quad qed $
@@ -50,7 +50,7 @@ inequality.
 
 = Chernoff Bounds
 
-The proof involves another application of Markov's inequality (big suprise).
+The proof involves another application of Markov's inequality (big surprise).
 This bound is interesting because it is exponential in $t$.
 
 Let $Z in cal(L)^1$ an $t >= 0$. Then
@@ -65,9 +65,9 @@ $ M_(Z)(s) = bb(E)[e^(-s Z)] quad s >= 0. $
 The moment generating function can be identified as a linear combination of
 Laplace transform. I have also heard it called a _double sided_ Laplace
 transform. Unlike the characteristic function, the moment generating function
-is not garunteed to exist. The integrand must decay sufficiently fast.
+is not guaranteed to exist. The integrand must decay sufficiently fast.
 
 Proof of the above follows by application of $f(x) = e^(-lambda x)$ with
-$lambda >= 0$ and subsequent invokation of Markov's inequality. Since $lambda$
+$lambda >= 0$ and subsequent invocation of Markov's inequality. Since $lambda$
 is a free parameter, we are free to minimize it to find the tightest bound
 possible.
