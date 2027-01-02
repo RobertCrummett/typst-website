@@ -1,5 +1,5 @@
 #let meta = (
-  title: "Butterflies and Rings",
+  title: "Butterflies",
   date: "12-31-26",
   summary: "To cap of the year, coverage of some simple FFT approaches.",
 )
@@ -91,7 +91,7 @@ Fourier transform in $O(n log(n))$ time. Two distinct, related topics are at
 hand: _how_ the FFT works, and _why_ the FFT works. These points have been
 discussed many times before; yet, were I to too lightly pass over the analytic
 _why_ in favor of the algorithmic _how_, I feel I would betray my own
-conscious.
+conscience.
 
 In standard fashion, to reduce the complexity of an algorithm from $O(n^2)$
 to $O(n log(n))$, we will need to identify a geometric pattern. Our golden ticket
@@ -171,7 +171,7 @@ why the input $x$ must have a length of a power of two.
 ```
 
 In `fft-dit`, the outer loop is the geometric one. We divide the input length by
-half by invoking `evens` and `odds`, and recuse until `(= n 1)`. The `combine`
+half by invoking `evens` and `odds`, and recurse until `(= n 1)`. The `combine`
 step is linear in the length of the input.
 
 = Discretization in Frequency
@@ -242,7 +242,3 @@ results on the way back up.
 Again, this algorithm is $O(n log(n))$. `zip`, `zip3`, and `interleave` are
 linear in there arguments. The routines `take` and `drop` perform the geometric
 sequence length reduction.
-
-= Rings (& Number Theoretic Transforms)
-
-TO BE WRITTEN
